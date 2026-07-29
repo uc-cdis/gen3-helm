@@ -38,6 +38,7 @@ Published versions of this chart are listed in the
 | file://../dicom-server | dicom-server |
 | file://../etl | etl |
 | file://../fence | fence |
+| file://../fhir-proxy | fhir-proxy |
 | file://../frontend-framework | frontend-framework |
 | file://../funnel | funnel |
 | file://../gen3-analysis | gen3-analysis |
@@ -123,6 +124,7 @@ Published versions of this chart are listed in the
 | fence.usersync.syncFromDbgap | bool | `false` | Whether to sync data from dbGaP. |
 | fence.usersync.userYamlS3Path | string | `"s3://cdis-gen3-users/helm-test/user.yaml"` | Path to the user.yaml file in S3. |
 | fence.usersync.usersync | bool | `false` | Whether to run Fence usersync or not. |
+| fhir-proxy.enabled | bool | `true` |  |
 | frontend-framework | map | `{"enabled":false,"image":{"repository":"quay.io/cdis/commons-frontend-app","tag":"main"}}` | Configurations for frontend-framework chart. |
 | frontend-framework.enabled | bool | `false` | Whether to deploy the frontend-framework subchart. |
 | frontend-framework.image | map | `{"repository":"quay.io/cdis/commons-frontend-app","tag":"main"}` | Docker image information. |

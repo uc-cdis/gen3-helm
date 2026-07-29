@@ -67,6 +67,10 @@ dependencies:
     version: "*"
     repository: "file://../fence"
     condition: fence.enabled
+  - name: fhir-proxy
+    version: 0.1.0
+    repository: file://../fhir-proxy
+    condition: fhir-proxy.enabled
   - name: funnel
     version: "*"
     repository: "file://../funnel"
