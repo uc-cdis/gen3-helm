@@ -1,4 +1,4 @@
-# fhir-proxy
+# gen3-fhir-proxy
 
 ![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: dev](https://img.shields.io/badge/AppVersion-dev-informational?style=flat-square)
 
@@ -10,10 +10,10 @@ A Helm chart for gen3 FHIR proxy Service
 |-----|------|---------|-------------|
 | affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.labelSelector.matchExpressions[0].key | string | `"app"` |  |
 | affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.labelSelector.matchExpressions[0].operator | string | `"In"` |  |
-| affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.labelSelector.matchExpressions[0].values[0] | string | `"fhir-proxy"` |  |
+| affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.labelSelector.matchExpressions[0].values[0] | string | `"gen3-fhir-proxy"` |  |
 | affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.topologyKey | string | `"kubernetes.io/hostname"` |  |
 | affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].weight | int | `100` |  |
-| commonLabels.app | string | `"fhir-proxy"` |  |
+| commonLabels.app | string | `"gen3-fhir-proxy"` |  |
 | config.arboristUrl | string | `"http://arborist-service"` |  |
 | config.debug | bool | `false` |  |
 | config.enableOpenTelemetryTraces | bool | `false` |  |
@@ -38,7 +38,7 @@ A Helm chart for gen3 FHIR proxy Service
 | global.topologySpread.maxSkew | int | `1` |  |
 | global.topologySpread.topologyKey | string | `"topology.kubernetes.io/zone"` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
-| image.repository | string | `"fhir-proxy"` |  |
+| image.repository | string | `"gen3-fhir-proxy"` |  |
 | image.tag | string | `"dev"` |  |
 | metricsEnabled | bool | `true` |  |
 | netPolicy.egressApps[0] | string | `"arborist"` |  |
@@ -51,7 +51,7 @@ A Helm chart for gen3 FHIR proxy Service
 | resources.requests.cpu | string | `"100m"` |  |
 | resources.requests.memory | string | `"256Mi"` |  |
 | revisionHistoryLimit | int | `2` |  |
-| selectorLabels.app | string | `"fhir-proxy"` |  |
+| selectorLabels.app | string | `"gen3-fhir-proxy"` |  |
 | service.port | int | `8007` |  |
 | service.targetPort | int | `8007` |  |
 | service.type | string | `"ClusterIP"` |  |
