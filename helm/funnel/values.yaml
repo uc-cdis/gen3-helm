@@ -363,6 +363,8 @@ Kubernetes:
   # Timeout for task creation (worker pod creation). On timeout, tasks fail with SYSTEM_ERROR
   Timeout:
     duration: 300s
+  # ReconcileRate is how often the compute backend compares states in Funnel's backend
+  # to those reported by the backend
   ReconcileRate: 120s
   Executor:
     PriorityClassName: ""
@@ -392,9 +394,7 @@ Kubernetes:
   DisableJobCleanup: false
   # -- Path prefixes that Funnel's Kubernetes backend must reject when creating worker pods.
   ForbiddenPathPrefixes: []
-  # ReconcileRate is how often the compute backend compares states in Funnel's backend
-  # to those reported by the backend
-  # Kubernetes Namespace to spawn jobs within
+  # Kubernetes Namespace where the server is running
   Namespace: ""
   # Optional URL of the Kubernetes API server.
   # When empty, the default in-cluster API server address is used.
