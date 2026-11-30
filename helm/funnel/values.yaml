@@ -394,11 +394,11 @@ Kubernetes:
   DisableJobCleanup: false
   # -- Path prefixes that Funnel's Kubernetes backend must reject when creating worker pods.
   ForbiddenPathPrefixes: []
-  # Kubernetes Namespace where the server is running
-  Namespace: ""
   # Optional URL of the Kubernetes API server.
   # When empty, the default in-cluster API server address is used.
   APIServerURL: ""
+  # Kubernetes Namespace where the server is running
+  Namespace: ""
   # Kubernetes Namespace to spawn jobs within
   JobsNamespace: ""
   # Kubernetes ServiceAccount to use for the job
