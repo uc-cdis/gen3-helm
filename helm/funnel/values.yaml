@@ -396,6 +396,9 @@ Kubernetes:
   # to those reported by the backend
   # Kubernetes Namespace to spawn jobs within
   Namespace: ""
+  # Optional URL of the Kubernetes API server.
+  # When empty, the default in-cluster API server address is used.
+  APIServerURL: ""
   # Kubernetes Namespace to spawn jobs within
   JobsNamespace: ""
   # Kubernetes ServiceAccount to use for the job
