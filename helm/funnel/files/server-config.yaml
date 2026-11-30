@@ -9,6 +9,7 @@ Kubernetes:
 {{ toYaml . | indent 4 }}
 {{- end }}
   Namespace: {{ .Release.Namespace }}
+  APIServerURL: {{ .Values.Kubernetes.APIServerURL }}
   JobsNamespace: {{ .Values.Kubernetes.JobsNamespace }}
   ServiceAccount: {{ .Values.Kubernetes.ServiceAccount }}
   Resources:
