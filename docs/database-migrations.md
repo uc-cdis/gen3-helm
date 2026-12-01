@@ -63,7 +63,7 @@ the pod after roughly 150 seconds instead of hanging in `Init` indefinitely.
 
 With `enabled: false` there is no Job, so the initContainer is not rendered at all.
 
-# Ordering, and the DBREADY gate
+# Bootstrapping: ensuring db exists before first migration
 
 The migration Job must not run before the database exists. That ordering is not expressed with
 Helm or ArgoCD hooks - it comes from the same mechanism the Deployments already use.
