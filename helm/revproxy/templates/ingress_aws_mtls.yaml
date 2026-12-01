@@ -1,4 +1,4 @@
-{{- if .Values.global.aws.enabled }}
+{{- if .Values.ingress.aws.mtls }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -25,7 +25,7 @@ metadata:
 spec:
   ingressClassName: alb
   rules:
-    - host: {{ default .Values.global.hostname .Values.hostname }}
+    - host: {{ printf "%s-mtls" (default .Values.global.hostname .Values.hostname) }}
       http:
         paths:
           - path: /
