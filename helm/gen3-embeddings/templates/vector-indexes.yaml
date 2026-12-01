@@ -154,6 +154,7 @@ metadata:
     {{- /* An upgrade that changes the index list must not delete a Job whose build is still
            running. Finished Jobs are cleaned up by ttlSecondsAfterFinished instead. */}}
     helm.sh/resource-policy: keep
+    argocd.argoproj.io/sync-options: Prune=false
 spec:
   {{- /* No retries and no deadline. A retry while a build is still running waits on its lock,
          then finds the index through IF NOT EXISTS and records it as applied without checking
