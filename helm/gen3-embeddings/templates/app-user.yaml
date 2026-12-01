@@ -100,9 +100,8 @@ spec:
           # Open the gate for this Job's deploy: a key named after the Job, which is what the
           # deployment requires. Keys are only ever added, so an earlier deploy's pods can still
           # restart while this one rolls out.
-          ready={{ $appUser.readySecretName | quote }}
-          kubectl get secret "$ready" >/dev/null 2>&1 || kubectl create secret generic "$ready"
-          kubectl patch secret "$ready" --type merge -p "{\"stringData\":{\"$JOB_NAME\":\"true\"}}"
+          kubectl patch secret {{ $appUser.readySecretName | quote }} --type merge \
+            -p "{\"stringData\":{\"$JOB_NAME\":\"true\"}}"
           echo "App role $APP_PGUSER is ready ($JOB_NAME)."
 {{- end }}
 
@@ -114,10 +113,16 @@ kind: ServiceAccount
 metadata:
   name: {{ $appUser.serviceAccountName }}
 ---
-{{- /* Just enough for the Job's `kubectl apply` of the gate Secret: get and patch, limited to
-       that Secret's name, and create. RBAC cannot limit create by name, since the name is not
-       known when the request is authorized, so create covers any new Secret in the namespace.
-       It cannot read or change existing ones. */}}
+{{- /* The gate Secret, rendered empty so the Job never has to create it. The Job adds one key
+       per run. Neither Helm nor Argo CD removes them on later syncs: both merge against the
+       last applied manifest, which has no data, so keys someone else added are left alone. */}}
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ $appUser.readySecretName }}
+type: Opaque
+---
+{{- /* Only what the Job's `kubectl patch` of the gate Secret needs, on that Secret alone. */}}
 apiVersion: rbac.authorization.k8s.io/v1
 kind: Role
 metadata:
@@ -127,9 +132,6 @@ rules:
   resources: ["secrets"]
   resourceNames: [{{ $appUser.readySecretName | quote }}]
   verbs: ["get", "patch"]
-- apiGroups: [""]
-  resources: ["secrets"]
-  verbs: ["create"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding

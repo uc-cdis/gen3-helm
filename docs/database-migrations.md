@@ -162,12 +162,12 @@ It has three parts:
   its own `<chart>-appuser-sa`, which can only write `<chart>-appuser-ready`.
 - **Connecting as it.** The deployment reads `PGUSER`/`PGPASSWORD` from `<chart>-app-dbcreds`.
   It starts once two gates pass:
-  - this deploy's Job has written a key named after itself into `<chart>-appuser-ready`, so
-    each deploy whose Job changes waits for its own Job, not an earlier one's;
-  - its init container finds the role can use every row level security table in `public`, the
-    same check the Job ends with. This one reads the database, so it also holds back a new image
-    under an unchanged tag (see [Floating image tags](#floating-image-tags)). It runs in the
-    service image with its Python and asyncpg, since that image has no `psql`.
+    - this deploy's Job has written a key named after itself into `<chart>-appuser-ready`, so
+      each deploy whose Job changes waits for its own Job, not an earlier one's;
+    - its init container finds the role can use every row level security table in `public`, the
+      same check the Job ends with. This one reads the database, so it also holds back a new image
+      under an unchanged tag (see [Floating image tags](#floating-image-tags)). It runs in the
+      service image with its Python and asyncpg, since that image has no `psql`.
 
 The grants step lives in the gen3-embeddings chart, as the only service using it. Role creation
 and credentials are already in `common`; a second service adopting the app role is the time to
@@ -193,11 +193,11 @@ move the Job there too.
 - **With External Secrets** (`global.externalSecrets.deploy`), it is an ExternalSecret reading
   the Secrets Manager entry `<environment>-<chart>-app-creds` (override with
   `externalSecrets.appDbcreds`), with `username` and `password` properties.
-  - With `pushSecret` set, `<chart>-dbcreate` seeds that entry with a random password the first
-    time, as it does for `<chart>-dbcreds`.
-  - **Without `pushSecret`, create the entry in Secrets Manager before the first deploy.** Nothing
-    else creates it. Without it, `<chart>-dbcreate` fails after waiting five minutes for
-    `<chart>-app-dbcreds`, and the pods stay in `CreateContainerConfigError`.
+    - With `pushSecret` set, `<chart>-dbcreate` seeds that entry with a random password the first
+      time, as it does for `<chart>-dbcreds`.
+    - **Without `pushSecret`, create the entry in Secrets Manager before the first deploy.** Nothing
+      else creates it. Without it, `<chart>-dbcreate` fails after waiting five minutes for
+      `<chart>-app-dbcreds`, and the pods stay in `CreateContainerConfigError`.
 
 # Operational notes
 
