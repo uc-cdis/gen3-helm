@@ -34,7 +34,7 @@ still work, but env vars take precedence over it, so new settings belong in `ext
 than the file.
 
 > NOTE: When the same name is set in both `envFrom` and `env`, Kubernetes resolves it to the `env` value.
-> Public config therefore overrides a secret of the same name, silently.
+> Public config therefore overrides a secret of the same name.
 
 For example, in your local `values.yaml`, you could have this:
 
