@@ -3,6 +3,20 @@ entries:
   access-backend:
   - apiVersion: v2
     appVersion: 1.6.1
+    created: "2026-12-02T22:43:21.213795394Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for Kubernetes
+    digest: 4a216959e358f5bc052fb9e94dcea7897db2bf01f7e0c31c2b67f09685fe4207
+    name: access-backend
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/access-backend-0.1.27/access-backend-0.1.27.tgz
+    version: 0.1.27
+  - apiVersion: v2
+    appVersion: 1.6.1
     created: "2026-11-05T17:49:14.853169809Z"
     dependencies:
     - name: common
@@ -976,6 +990,24 @@ entries:
   arborist:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:21.520758983Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    - condition: postgres.separate
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 11.9.13
+    description: A Helm chart for gen3 arborist
+    digest: b1959b30c827b1d2a95dffab1e2b4b513a005cb7bdd70ee7d3da42f8e1ab00a6
+    name: arborist
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/arborist-0.1.41/arborist-0.1.41.tgz
+    version: 0.1.41
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-05T17:49:15.323894461Z"
     dependencies:
     - name: common
@@ -1693,6 +1725,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/arborist-0.0.1/arborist-0.0.1.tgz
     version: 0.0.1
   argo-wrapper:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:21.839470457Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 Argo Wrapper Service
+    digest: 15006262908596de16c5ef7d18dad7e85983bda8a6e22f782aa526a5f2a85a87
+    name: argo-wrapper
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/argo-wrapper-0.1.39/argo-wrapper-0.1.39.tgz
+    version: 0.1.39
   - apiVersion: v2
     appVersion: master
     created: "2026-11-05T17:49:15.554390437Z"
@@ -3149,6 +3195,20 @@ entries:
   aws-es-proxy:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:22.195265596Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for AWS ES Proxy Service for gen3
+    digest: efdd1bf4ea8079ea8571827136a49ac9b0a1ad854ee1ec7841c143c4d5f6e98b
+    name: aws-es-proxy
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/aws-es-proxy-0.1.49/aws-es-proxy-0.1.49.tgz
+    version: 0.1.49
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-05T17:49:16.113691752Z"
     dependencies:
     - name: common
@@ -3802,6 +3862,20 @@ entries:
   aws-sigv4-proxy:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:22.551725097Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for AWS ES Proxy Service for gen3
+    digest: 44053e4e12c3cd3b2c37ab27f573abbe46e711770bf3b442ea67b15c3dff7047
+    name: aws-sigv4-proxy
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/aws-sigv4-proxy-0.1.9/aws-sigv4-proxy-0.1.9.tgz
+    version: 0.1.9
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-05T17:49:16.374040674Z"
     dependencies:
     - name: common
@@ -3927,6 +4001,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/aws-sigv4-proxy-0.1.0/aws-sigv4-proxy-0.1.0.tgz
     version: 0.1.0
   cedar:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:22.880420364Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 cedar wrapper
+    digest: df7bb7bfb762180333b65d601496f0e48a774c75a4aacea9500d50363b52732a
+    name: cedar
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/cedar-0.1.35/cedar-0.1.35.tgz
+    version: 0.1.35
   - apiVersion: v2
     appVersion: master
     created: "2026-12-01T20:27:34.923465867Z"
@@ -4862,6 +4950,20 @@ entries:
   cohort-middleware:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:23.22631015Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 cohort-middleware
+    digest: 1f76accaa2e4fd03c04b186851f3fcb9b8474f3748775099b32b6ec9c4716cad
+    name: cohort-middleware
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/cohort-middleware-0.1.30/cohort-middleware-0.1.30.tgz
+    version: 0.1.30
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-05T17:49:16.843221446Z"
     dependencies:
     - name: common
@@ -5720,6 +5822,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/common-0.0.1/common-0.0.1.tgz
     version: 0.0.1
   dashboard:
+  - apiVersion: v2
+    appVersion: 1.16.0
+    created: "2026-12-02T22:43:23.54157463Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for Kubernetes
+    digest: 8f8fae18ce34e4919f08c3852cadeb1f7cbe980643e4a31f5369325c5c4f2d4a
+    name: dashboard
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/dashboard-0.1.28/dashboard-0.1.28.tgz
+    version: 0.1.28
   - apiVersion: v2
     appVersion: 1.16.0
     created: "2026-11-05T17:49:17.324497095Z"
@@ -6727,6 +6843,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/datareplicate-0.0.29/datareplicate-0.0.29.tgz
     version: 0.0.29
   dicom-server:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:23.82927549Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 Dicom Server
+    digest: 5475faacf7a8dac65282341ebd90f5b8f7d2bec15c797918e9f321e997356f8d
+    name: dicom-server
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/dicom-server-0.1.38/dicom-server-0.1.38.tgz
+    version: 0.1.38
   - apiVersion: v2
     appVersion: master
     created: "2026-11-05T17:49:18.019761876Z"
@@ -9979,6 +10109,20 @@ entries:
   funnel:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:24.185488349Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for Kubernetes
+    digest: 67210bc7c3d4cc918263720451dd5e43b9971e44dfdc67e981c0e536649c7616
+    name: funnel
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/funnel-0.1.43/funnel-0.1.43.tgz
+    version: 0.1.43
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-16T22:38:53.18679447Z"
     dependencies:
     - name: common
@@ -10650,6 +10794,223 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/funnel-0.1.1/funnel-0.1.1.tgz
     version: 0.1.1
   gen3:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:24.565051568Z"
+    dependencies:
+    - condition: access-backend.enabled
+      name: access-backend
+      repository: file://../access-backend
+      version: 0.1.27
+    - condition: ambassador.enabled
+      name: ambassador
+      repository: file://../ambassador
+      version: 0.1.44
+    - condition: arborist.enabled
+      name: arborist
+      repository: file://../arborist
+      version: 0.1.41
+    - condition: argo-wrapper.enabled
+      name: argo-wrapper
+      repository: file://../argo-wrapper
+      version: 0.1.39
+    - condition: audit.enabled
+      name: audit
+      repository: file://../audit
+      version: 0.1.51
+    - condition: aws-es-proxy.enabled
+      name: aws-es-proxy
+      repository: file://../aws-es-proxy
+      version: 0.1.49
+    - condition: aws-sigv4-proxy.enabled
+      name: aws-sigv4-proxy
+      repository: file://../aws-sigv4-proxy
+      version: 0.1.9
+    - condition: cedar.enabled
+      name: cedar
+      repository: file://../cedar
+      version: 0.1.35
+    - condition: cohort-middleware.enabled
+      name: cohort-middleware
+      repository: file://../cohort-middleware
+      version: 0.1.30
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    - condition: dashboard.enabled
+      name: dashboard
+      repository: file://../dashboard
+      version: 0.1.28
+    - condition: datareplicate.enabled
+      name: datareplicate
+      repository: file://../datareplicate
+      version: 0.1.30
+    - condition: data-upload-cron.enabled
+      name: data-upload-cron
+      repository: file://../data-upload-cron
+      version: 0.1.12
+    - condition: embedding-management-service.enabled
+      name: embedding-management-service
+      repository: file://../embedding-management-service
+      version: 0.1.14
+    - condition: etl.enabled
+      name: etl
+      repository: file://../etl
+      version: 0.1.25
+    - condition: frontend-framework.enabled
+      name: frontend-framework
+      repository: file://../frontend-framework
+      version: 0.1.38
+    - condition: fence.enabled
+      name: fence
+      repository: file://../fence
+      version: 0.1.86
+    - condition: gen3-workflow.enabled
+      name: funnel
+      repository: file://../funnel
+      version: 0.1.43
+    - condition: gen3-embeddings.enabled
+      name: gen3-embeddings
+      repository: file://../gen3-embeddings
+      version: 0.1.5
+    - condition: gen3-user-data-library.enabled
+      name: gen3-user-data-library
+      repository: file://../gen3-user-data-library
+      version: 0.1.24
+    - condition: gen3-workflow.enabled
+      name: gen3-workflow
+      repository: file://../gen3-workflow
+      version: 0.1.38
+    - condition: guppy.enabled
+      name: guppy
+      repository: file://../guppy
+      version: 0.1.46
+    - condition: hatchery.enabled
+      name: hatchery
+      repository: file://../hatchery
+      version: 0.1.81
+    - condition: heal-cronjobs.enabled
+      name: heal-cronjobs
+      repository: file://../heal-cronjobs
+      version: 0.1.1
+    - condition: indexd.enabled
+      name: indexd
+      repository: file://../indexd
+      version: 0.1.57
+    - condition: manifestservice.enabled
+      name: manifestservice
+      repository: file://../manifestservice
+      version: 0.1.52
+    - condition: metadata.enabled
+      name: metadata
+      repository: file://../metadata
+      version: 0.1.56
+    - condition: peregrine.enabled
+      name: peregrine
+      repository: file://../peregrine
+      version: 0.1.48
+    - condition: portal.enabled
+      name: portal
+      repository: file://../portal
+      version: 0.1.69
+    - condition: requestor.enabled
+      name: requestor
+      repository: file://../requestor
+      version: 0.1.41
+    - condition: revproxy.enabled
+      name: revproxy
+      repository: file://../revproxy
+      version: 0.1.80
+    - condition: sheepdog.enabled
+      name: sheepdog
+      repository: file://../sheepdog
+      version: 0.1.51
+    - condition: ssjdispatcher.enabled
+      name: ssjdispatcher
+      repository: file://../ssjdispatcher
+      version: 0.1.55
+    - condition: sower.enabled
+      name: sower
+      repository: file://../sower
+      version: 0.1.53
+    - condition: wts.enabled
+      name: wts
+      repository: file://../wts
+      version: 0.1.47
+    - condition: zendesk-wrapper.enabled
+      name: zendesk-wrapper
+      repository: file://../zendesk-wrapper
+      version: 0.1.8
+    - condition: global.netPolicy.enabled
+      name: gen3-network-policies
+      repository: file://../gen3-network-policies
+      version: 0.1.6
+    - condition: dicom-server.enabled
+      name: dicom-server
+      repository: file://../dicom-server
+      version: 0.1.38
+    - condition: ohif-viewer.enabled
+      name: ohif-viewer
+      repository: file://../ohif-viewer
+      version: 0.1.21
+    - condition: orthanc.enabled
+      name: orthanc
+      repository: file://../orthanc
+      version: 0.1.22
+    - condition: gen3-analysis.enabled
+      name: gen3-analysis
+      repository: file://../gen3-analysis
+      version: 0.1.18
+    - condition: ohdsi-atlas.enabled
+      name: ohdsi-atlas
+      repository: file://../ohdsi-atlas
+      version: 0.1.4
+    - condition: ohdsi-webapi.enabled
+      name: ohdsi-webapi
+      repository: file://../ohdsi-webapi
+      version: 0.1.12
+    - condition: global.dev
+      name: elasticsearch
+      repository: https://helm.elastic.co
+      version: 7.10.2
+    - condition: global.dev
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 11.9.13
+    - condition: neuvector.enabled
+      name: neuvector
+      repository: file://../neuvector
+      version: 0.1.3
+    - condition: jeg.enabled
+      name: jeg
+      repository: file://../jeg
+      version: 0.1.8
+    - condition: workspace-proxy.enabled
+      name: workspace-proxy
+      repository: file://../workspace-proxy
+      version: 0.1.10
+    - condition: vectis-overlays.enabled
+      name: vectis-overlays
+      repository: file://../vectis-overlays
+      version: 0.1.8
+    description: Helm chart to deploy Gen3 Data Commons
+    digest: f2333564cba90fb96950246ec264cae5e867b17d3fed38aa9e0dffaa38b04be2
+    maintainers:
+    - email: ahilt@uchicago.edu
+      name: ahilt
+    - email: ajoa@uchicago.edu
+      name: ajoaugustine
+    - email: emalinowski@uchicago.edu
+      name: emalinowski
+    - email: elisemcastle@uchicago.edu
+      name: EliseCastle23
+    - email: qureshi@uchicago.edu
+      name: jawadqur
+    name: gen3
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/gen3-0.3.134/gen3-0.3.134.tgz
+    version: 0.3.134
   - apiVersion: v2
     appVersion: master
     created: "2026-12-02T15:20:04.487922868Z"
@@ -71839,6 +72200,24 @@ entries:
   gen3-user-data-library:
   - apiVersion: v2
     appVersion: main
+    created: "2026-12-02T22:43:24.926937824Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    - condition: postgres.separate
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 11.9.13
+    description: A Helm chart for Kubernetes
+    digest: 7110ae90687317c967343e488bccc74de2b33cf975b622719846bf6bd63c2e77
+    name: gen3-user-data-library
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/gen3-user-data-library-0.1.24/gen3-user-data-library-0.1.24.tgz
+    version: 0.1.24
+  - apiVersion: v2
+    appVersion: main
     created: "2026-11-23T20:14:20.776828259Z"
     dependencies:
     - name: common
@@ -72817,6 +73196,20 @@ entries:
   guppy:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:25.30847345Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 Guppy Service
+    digest: 38ce9e8b0832ca4820a670dd37acc9d6953e51390812b0eb988d833ce1480cf5
+    name: guppy
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/guppy-0.1.46/guppy-0.1.46.tgz
+    version: 0.1.46
+  - apiVersion: v2
+    appVersion: master
     created: "2026-12-02T15:20:04.851152132Z"
     dependencies:
     - name: common
@@ -73418,6 +73811,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/guppy-0.0.1/guppy-0.0.1.tgz
     version: 0.0.1
   hatchery:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:25.650136386Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 Hatchery
+    digest: fc6fe03d4d0af0b5173e6a819306b81361bf702ef75b05356cf4fada61c86309
+    name: hatchery
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/hatchery-0.1.81/hatchery-0.1.81.tgz
+    version: 0.1.81
   - apiVersion: v2
     appVersion: master
     created: "2026-11-05T17:49:21.031443582Z"
@@ -74213,6 +74620,20 @@ entries:
   heal-cronjobs:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:25.939147516Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for HEAL cronjobs (e.g. CEDAR ingestion)
+    digest: 4d2c960b306429728ba8aedbef2d0567c2da896f50d01390aa171d082344c811
+    name: heal-cronjobs
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/heal-cronjobs-0.1.1/heal-cronjobs-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-13T16:51:52.996144389Z"
     dependencies:
     - name: common
@@ -74226,6 +74647,24 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/heal-cronjobs-0.1.0/heal-cronjobs-0.1.0.tgz
     version: 0.1.0
   indexd:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:26.299967503Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    - condition: postgres.separate
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 11.9.13
+    description: A Helm chart for gen3 indexd
+    digest: a60009c980e4f5c9f18e97468b7a8516fc3adcbc122fe2609f93aca199cfc193
+    name: indexd
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/indexd-0.1.57/indexd-0.1.57.tgz
+    version: 0.1.57
   - apiVersion: v2
     appVersion: master
     created: "2026-11-05T22:27:39.019700613Z"
@@ -75223,6 +75662,22 @@ entries:
   jeg:
   - apiVersion: v2
     appVersion: 3.2.3
+    created: "2026-12-02T22:43:26.627036383Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: 'Jupyter Enterprise Gateway for gen3 vectis workspaces. Launches
+      ephemeral kernel pods in the workspace namespace on behalf of user Jupyter sessions
+      proxied through workspace-proxy. '
+    digest: 5021f1741a6bace83bc3564ffcdff662eec78a94a0a651d16268132559dcab80
+    name: jeg
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/jeg-0.1.8/jeg-0.1.8.tgz
+    version: 0.1.8
+  - apiVersion: v2
+    appVersion: 3.2.3
     created: "2026-11-05T17:49:21.465737671Z"
     dependencies:
     - name: common
@@ -75409,6 +75864,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/lgtma-chart-0.1.0/lgtma-chart-0.1.0.tgz
     version: 0.1.0
   manifestservice:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:26.954629625Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for Kubernetes
+    digest: 42d3010c94441956bca29c588f8e93b6c7f7fe794f8fd048155e605580bbdb0d
+    name: manifestservice
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/manifestservice-0.1.52/manifestservice-0.1.52.tgz
+    version: 0.1.52
   - apiVersion: v2
     appVersion: master
     created: "2026-11-12T04:24:39.607256282Z"
@@ -76096,6 +76565,28 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/manifestservice-0.0.1/manifestservice-0.0.1.tgz
     version: 0.0.1
   metadata:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:27.245551534Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    - condition: postgres.separate
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 11.9.13
+    - condition: elasticsearch.separate
+      name: elasticsearch
+      repository: https://helm.elastic.co
+      version: 7.17.1
+    description: A Helm chart for gen3 Metadata Service
+    digest: 0b7ccdde280793b5efc471f02ae907ceebfb5ce83c0f150d929e7fd9245d500b
+    name: metadata
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/metadata-0.1.56/metadata-0.1.56.tgz
+    version: 0.1.56
   - apiVersion: v2
     appVersion: master
     created: "2026-11-25T00:48:04.020452341Z"
@@ -77230,6 +77721,16 @@ entries:
   ohdsi-atlas:
   - apiVersion: v2
     appVersion: 2.15.0
+    created: "2026-12-02T22:43:27.539703491Z"
+    description: A Helm chart for OHDSI Atlas
+    digest: 89570f47237a8d2eaaf2d613b030e7ed3ae223696041379f486bd54551ad67b9
+    name: ohdsi-atlas
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/ohdsi-atlas-0.1.4/ohdsi-atlas-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
+    appVersion: 2.15.0
     created: "2026-08-12T16:03:02.574473233Z"
     description: A Helm chart for OHDSI Atlas
     digest: a6f4dcc5c34f22599227953d71cdcf75dd865524d8a4152cc57012d70bb8a0a6
@@ -77476,6 +77977,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/ohdsi-webapi-0.1.0/ohdsi-webapi-0.1.0.tgz
     version: 0.1.0
   ohif-viewer:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:27.845768011Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 Ohif Viewer
+    digest: aa6592fa55624d4b7f00935f3cceb0571dc2820fa6898c8c63ee1157a9eed600
+    name: ohif-viewer
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/ohif-viewer-0.1.21/ohif-viewer-0.1.21.tgz
+    version: 0.1.21
   - apiVersion: v2
     appVersion: master
     created: "2026-11-05T17:49:22.404103863Z"
@@ -77757,6 +78272,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/ohif-viewer-0.1.0/ohif-viewer-0.1.0.tgz
     version: 0.1.0
   orthanc:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:28.143289405Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 Dicom Server
+    digest: 58e21781222a187f2e3ec9e7feceac8748853298dc2876147ffeb1d3a0132d3f
+    name: orthanc
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/orthanc-0.1.22/orthanc-0.1.22.tgz
+    version: 0.1.22
   - apiVersion: v2
     appVersion: master
     created: "2026-11-05T17:49:22.603238581Z"
@@ -82744,6 +83273,20 @@ entries:
   sower:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:28.465070026Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 sower
+    digest: 412f85b7bc77a12d8b746fc804c35a6ce3e1a29e74cf2bd7c3660e9a999ba68c
+    name: sower
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/sower-0.1.53/sower-0.1.53.tgz
+    version: 0.1.53
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-05T17:49:23.922580488Z"
     dependencies:
     - name: common
@@ -83415,6 +83958,20 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/sower-0.1.3/sower-0.1.3.tgz
     version: 0.1.3
   ssjdispatcher:
+  - apiVersion: v2
+    appVersion: master
+    created: "2026-12-02T22:43:28.804152059Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 ssjdispatcher
+    digest: eb762ca165370e111fc0431a2ec07daeafe3dff5414b085f58a4696cd5fa1ae9
+    name: ssjdispatcher
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/ssjdispatcher-0.1.55/ssjdispatcher-0.1.55.tgz
+    version: 0.1.55
   - apiVersion: v2
     appVersion: master
     created: "2026-11-25T14:53:12.792388761Z"
@@ -84179,6 +84736,20 @@ entries:
   vectis-overlays:
   - apiVersion: v2
     appVersion: "1.0"
+    created: "2026-12-02T22:43:29.066457017Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: Vectis overlay API services (guppy-compat, siem, search-auth-proxy)
+    digest: 5f25ff35bc493cbf74650845ff525484ed95c3c78ac6e74b0ed78360cd9669d6
+    name: vectis-overlays
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/vectis-overlays-0.1.8/vectis-overlays-0.1.8.tgz
+    version: 0.1.8
+  - apiVersion: v2
+    appVersion: "1.0"
     created: "2026-11-05T17:49:24.432214896Z"
     dependencies:
     - name: common
@@ -84262,6 +84833,22 @@ entries:
     - https://github.com/uc-cdis/gen3-helm/releases/download/vectis-overlays-0.1.2/vectis-overlays-0.1.2.tgz
     version: 0.1.2
   workspace-proxy:
+  - apiVersion: v2
+    appVersion: "1.0"
+    created: "2026-12-02T22:43:29.40543245Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: 'Per-user workspace HTTP/WebSocket router for gen3 vectis. Replaces
+      Emissary/Ambassador. Reads Service annotations written by Hatchery to resolve
+      each user''s workspace upstream, then proxies traffic from revproxy. '
+    digest: 05e970698c94df9fde51da7c667931c7d39aad5457fc5e6e4e2ac5a7c52d1e8b
+    name: workspace-proxy
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/workspace-proxy-0.1.10/workspace-proxy-0.1.10.tgz
+    version: 0.1.10
   - apiVersion: v2
     appVersion: "1.0"
     created: "2026-11-05T17:49:24.628669615Z"
@@ -85234,6 +85821,20 @@ entries:
   zendesk-wrapper:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-02T22:43:29.713040063Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.42
+    description: A Helm chart for gen3 Zendesk Wrapper Service
+    digest: e2a80d910b2d465b611673c904a607eca56e2f1484bcbea319379bd8545d91fb
+    name: zendesk-wrapper
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/zendesk-wrapper-0.1.8/zendesk-wrapper-0.1.8.tgz
+    version: 0.1.8
+  - apiVersion: v2
+    appVersion: master
     created: "2026-11-05T17:49:25.037571606Z"
     dependencies:
     - name: common
@@ -85344,4 +85945,4 @@ entries:
     urls:
     - https://github.com/uc-cdis/gen3-helm/releases/download/zendesk-wrapper-0.1.0/zendesk-wrapper-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-02T15:20:04.853450992Z"
+generated: "2026-12-02T22:43:29.721760905Z"
