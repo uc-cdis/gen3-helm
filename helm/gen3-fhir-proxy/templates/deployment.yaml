@@ -90,6 +90,8 @@ spec:
               value: {{ .Values.config.fhirBackendGcpSaCreds | default "" | quote }}
             - name: GOOGLE_APPLICATION_CREDENTIALS
               value: {{ .Values.config.fhirBackendGcpSaCreds | default "" | quote }}
+            - name: PUBLIC_BASE_URL
+              value: {{ .Values.config.publicBaseUrl | default (printf "https://%s%s" .Values.global.hostname .Values.config.urlPrefix) | quote }}
             - name: ARBORIST_URL
               value: {{ .Values.config.arboristUrl | quote }}
             - name: IS_UPSTREAM_CALLER_TRUSTED_REVERSE_PROXY
