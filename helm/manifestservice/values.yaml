@@ -101,7 +101,7 @@ image:
   # -- (string) Docker pull policy.
   pullPolicy: Always
   # -- (string) Overrides the image tag whose default is the chart appVersion.
-  tag: ""
+  tag: "master"
 
 # -- (map) Security context for the containers in the pod
 securityContext:
