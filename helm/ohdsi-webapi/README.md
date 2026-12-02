@@ -38,7 +38,7 @@ Published versions of this chart are listed in the
 | global.postgres.master.username | string | `"postgres"` | username of superuser in postgres. This is used to create or restore databases |
 | image.pullPolicy | string | `"Always"` |  |
 | image.repository | string | `"quay.io/cdis/ohdsi-webapi"` |  |
-| image.tag | string | `"master"` |  |
+| image.tag | string | `"2.15.0-DEV"` |  |
 | nginx.repository | string | `"quay.io/cdis/nginx"` |  |
 | nginx.tag | string | `"master"` |  |
 | postgres | map | `{"database":null,"dbCreate":null,"host":"","password":null,"port":"5432","separate":false,"username":null}` | Postgres database configuration. If db does not exist in postgres cluster and dbCreate is set to true then these databases will be created for you |
