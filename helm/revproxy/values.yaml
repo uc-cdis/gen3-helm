@@ -189,12 +189,14 @@ ingress:
   aws:
     group: ""
     sslPolicy: "ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04"
-    #mtls:
-    #  port: 443
-    #  mode: verify
-    #  trustStore: ""
-    #  ignoreClientCertificateExpiry: false
-    #  advertiseTrustStoreCaNames: "off"
+    mtls:
+      enabled: false
+      port: 443
+      mode: verify
+      trustStore: ""
+      mtlsHostname: ""
+      ignoreClientCertificateExpiry: false
+      advertiseTrustStoreCaNames: "off"
   # -- (bool) Whether to create the ingress
   enabled: false
   # -- (string) The ingress class name.
