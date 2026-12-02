@@ -134,6 +134,9 @@ podAnnotations: {"gen3.io/network-ingress": "sheepdog"}
 # -- (int) Number of replicas for the deployment.
 replicaCount: 1
 
+# -- (string) URL sheepdog uses to fetch Fence JWT keys (FENCE_URL). Overrides the default https://<global.hostname>/user, e.g. "http://fence-service" when pods cannot reach the public hostname.
+fenceUrl: ""
+
 # -- (int) Number of old revisions to retain
 revisionHistoryLimit: 2
 
