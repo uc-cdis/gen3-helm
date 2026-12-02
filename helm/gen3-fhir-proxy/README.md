@@ -31,10 +31,10 @@ Published versions of this chart are listed in the
 | config.enableOpenTelemetryTraces | bool | `false` |  |
 | config.enablePrometheusMetrics | bool | `true` |  |
 | config.fhirServerUrl | string | `""` |  |
+| config.gen3FhirProxyBaseUrl | string | `""` |  |
 | config.isUpstreamCallerTrustedReverseProxy | bool | `true` |  |
 | config.otelExporterOtlpEndpoint | string | `"http://127.0.0.1:4318"` |  |
 | config.prometheusMultiprocDir | string | `"/var/tmp/prometheus_metrics"` |  |
-| config.publicBaseUrl | string | `""` |  |
 | config.urlPrefix | string | `""` |  |
 | criticalService | string | `"false"` |  |
 | externalSecrets.fhirCreds | string | `""` |  |
