@@ -25,7 +25,7 @@ metadata:
 spec:
   ingressClassName: alb
   rules:
-    - host: {{ coalesce .Values.mtlsHostname .Values.global.mtlsHostname (printf "%s-mtls" .Values.hostname) }}
+    - host: {{ coalesce .Values.mtlsHostname .Values.global.mtlsHostname .Values.hostname .Values.global.hostname }}
       http:
         paths:
           - path: /
