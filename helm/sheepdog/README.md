@@ -35,6 +35,7 @@ Published versions of this chart are listed in the
 | externalSecrets | map | `{"dbcreds":null,"pushSecret":false}` | External Secrets settings. |
 | externalSecrets.dbcreds | string | `nil` | Will override the name of the aws secrets manager secret. Default is "Values.global.environment-.Chart.Name-creds" |
 | externalSecrets.pushSecret | bool | `false` | Whether to create the database and Secrets Manager secrets via PushSecret. |
+| fenceUrl | string | `""` | URL sheepdog uses to fetch Fence JWT keys (FENCE_URL). Overrides the default https://<global.hostname>/user, e.g. "http://fence-service" when pods cannot reach the public hostname. |
 | global.autoscaling.averageCPUValue | string | `"500m"` |  |
 | global.autoscaling.averageMemoryValue | string | `"500Mi"` |  |
 | global.autoscaling.enabled | bool | `false` |  |
