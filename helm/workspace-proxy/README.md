@@ -21,7 +21,7 @@ Published versions of this chart are listed in the
 | deploymentNamespace | string | `""` |  |
 | image.pullPolicy | string | `"Always"` |  |
 | image.repository | string | `"quay.io/cdis/gen3-vectis"` |  |
-| image.tag | string | `"qa-goproxy"` |  |
+| image.tag | string | `"main"` |  |
 | jegKernelSpecPolicy | string | `""` |  |
 | kubernetesApiServerCIDRs | list | `[]` |  |
 | listenAddr | string | `":8080"` |  |
