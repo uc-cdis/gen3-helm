@@ -216,7 +216,8 @@ image:
           configured=$(yq -r '.Kubernetes.JobsNamespace' "$CONFIG")
           if [[ "$configured" != "$JOBS_NAMESPACE" ]]; then
             echo "ERROR: funnel.Kubernetes.JobsNamespace is set to '$configured' instead of '$JOBS_NAMESPACE'. Please fix the configuration" >&2
-            exit 1
+            # this is temporarily commented out until Conduit can handle using a different namespace
+            # exit 1
           fi
 
           echo "======= Funnel configuration ======="
