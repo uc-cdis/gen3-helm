@@ -68,7 +68,7 @@ Published versions of this chart are listed in the
 | revisionHistoryLimit | int | `2` |  |
 | selectorLabels.app | string | `"gen3-fhir-proxy"` |  |
 | service.port | int | `8007` |  |
-| service.targetPort | int | `8007` |  |
+| service.targetPort | int | `8000` |  |
 | service.type | string | `"ClusterIP"` |  |
 | strategy.rollingUpdate.maxSurge | int | `1` |  |
 | strategy.rollingUpdate.maxUnavailable | int | `0` |  |

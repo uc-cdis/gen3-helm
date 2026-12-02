@@ -80,7 +80,7 @@ resources:
 service:
   type: ClusterIP
   port: 8007
-  targetPort: 8007
+  targetPort: 8000
 
 netPolicy:
   ingressApps:
