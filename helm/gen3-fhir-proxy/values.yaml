@@ -113,6 +113,10 @@ config:
   # gen3-fhir-proxy is behind Gen3 revproxy.
   isUpstreamCallerTrustedReverseProxy: true
 
+  # Canonical public base URL of this proxy (e.g. https://fhir.example.org/fhir).
+  # Defaults to https://{global.hostname}{urlPrefix} when unset.
+  publicBaseUrl: ""
+
   enablePrometheusMetrics: true
   prometheusMultiprocDir: /var/tmp/prometheus_metrics
 
