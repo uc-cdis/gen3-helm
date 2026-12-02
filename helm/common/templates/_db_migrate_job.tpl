@@ -123,44 +123,54 @@ DATABASE_URL="postgresql://${DB_MIGRATION_USER}@${PGHOST}:${PGPORT}/${PGDATABASE
 {{/*
   Every-deploy migration Job.
 
-  The name carries a hash of the inputs that can change what migrating does, so an unchanged
-  deploy re-applies an identical spec (a no-op) instead of failing on Job immutability, while a new
-  image produces a new Job. Editing this template's spec without changing those inputs requires
-  deleting the old Job once.
+  The name carries a hash of the pod template, which holds the image tag, migrations directory
+  and sslmode, so an unchanged deploy re-applies an identical spec (a no-op) instead of failing on
+  Job immutability, while a new image, or any change to this template, produces a new Job.
+
+  No retries, and no ttlSecondsAfterFinished. A migration that fails partway can leave state
+  behind - an INVALID index from CREATE INDEX CONCURRENTLY, say - that a retry would step over and
+  record as applied. So a failed Job stays failed until someone looks: fix the migration and ship
+  a new image, or delete the Job, or run <chart>-dbmigrate-cronjob. Without a TTL, Argo CD and
+  Helm do not recreate a reaped Job and rerun it unasked; the old Job is removed instead when a new
+  tag replaces it in the manifest.
 
   No serviceAccountName: credentials arrive by secretKeyRef, so unlike common.db_setup_job - which
   needs RBAC purely to kubectl patch a secret - this needs none.
 
-  No activeDeadlineSeconds: a container-create failure does not consume backoffLimit, so waiting on
+  No activeDeadlineSeconds: a container-create failure does not fail the pod, so waiting on
   `dbcreated` is safe, but a deadline would kill the Job while it waits.
 */}}
 {{- define "common.db_migrate_job" -}}
 {{- $settings := include "common.db_migrate.settings" . | fromYaml -}}
 {{- if $settings.enabled }}
-{{- $tag := .Values.image.tag | default .Chart.AppVersion -}}
-{{- $hash := printf "%s|%s|%s" $tag $settings.dir $settings.sslmode | sha256sum | trunc 8 -}}
+{{- $pod := include "common.db_migrate.pod" . -}}
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ .Chart.Name }}-dbmigrate-{{ $hash }}
+  name: {{ .Chart.Name }}-dbmigrate-{{ $pod | sha256sum | trunc 8 }}
 spec:
-  {{- /* One migration process at a time. Retries create sequential pods, never parallel ones. */}}
   parallelism: 1
   completions: 1
-  backoffLimit: 3
-  ttlSecondsAfterFinished: 3600
+  backoffLimit: 0
   template:
-    metadata:
-      labels:
-        {{- /* Required, not cosmetic: common.db_netpolicy grants database egress to
-               app in (<chart>, gen3job), and observability selects job logs on it. */}}
-        app: gen3job
-    spec:
-      restartPolicy: OnFailure
-      automountServiceAccountToken: false
-      containers:
-        {{- include "common.db_migrate.container" . | nindent 8 }}
+    {{- $pod | nindent 4 }}
 {{- end }}
+{{- end }}
+
+{{/*
+  The migration Job's pod template, separate so the Job name can hash it. Emitted at column 0.
+*/}}
+{{- define "common.db_migrate.pod" -}}
+metadata:
+  labels:
+    {{- /* Required, not cosmetic: common.db_netpolicy grants database egress to
+           app in (<chart>, gen3job), and observability selects job logs on it. */}}
+    app: gen3job
+spec:
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  containers:
+    {{- include "common.db_migrate.container" . | nindent 4 }}
 {{- end }}
 
 {{/*

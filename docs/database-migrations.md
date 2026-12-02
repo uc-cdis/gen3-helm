@@ -53,9 +53,10 @@ Both are gated internally on `enabled`, so an unadopted chart can include them s
 ## How the deployment waits
 
 The Deployment's initContainer should poll `dbmate status --quiet` and starts the app once nothing is
-pending. It deliberately polls the **database**, not the Job: `ttlSecondsAfterFinished` reaps the
-Job an hour after it completes, so a replica starting later - a scale-up, an eviction, a crash
-restart - would otherwise wait on an object that no longer exists.
+pending. It deliberately polls the **database**, not the Job: the Job that migrated may have been
+replaced by a newer one, deleted by hand, or applied by the manual CronJob instead, so a replica
+starting later - a scale-up, an eviction, a crash restart - would otherwise wait on the wrong
+object.
 
 `dbmate status --quiet` exits 0 with nothing pending, 1 with migrations pending, and 2 on any
 other error. The wait loop should treat 1 as expected and give 2 a bounded retry, so a bad DSN fails
@@ -98,7 +99,7 @@ or after a new image behind a [floating tag](#floating-image-tags).
 **A new image pushed under the same tag is not migrated automatically.** The migration Job's name
 hashes the image *tag*, not the image itself, which Helm cannot see. When `main` or
 `feat/foobar` gets a new commit, the tag is unchanged, so the deploy re-applies the same Job,
-which has already run (or has been reaped), and nothing migrates. The same holds for the
+which has already run, and nothing migrates. The same holds for the
 gen3-embeddings [app-user Job](#the-app-role), so a new table is not granted either.
 
 This fails safe rather than silently: the pod's init container checks the **database**, not the
@@ -201,11 +202,21 @@ move the Job there too.
 
 # Operational notes
 
-**The Job name contains a hash** of the image tag, migrations directory and sslmode. An unchanged
-deploy re-applies an identical spec, which is a no-op, so the Job never needs deleting first.
-A new image tag produces a new Job that runs; a new image under the same tag does not (see
-[Floating image tags](#floating-image-tags)). Editing the Job spec in
-`_db_migrate_job.tpl` without changing any hashed input requires deleting the old Job once.
+**The Job name contains a hash** of its pod template, which holds the image tag, migrations
+directory and sslmode. An unchanged deploy re-applies an identical spec, which is a no-op, so the
+Job never needs deleting first. A new image tag, or a change to the template, produces a new Job
+that runs; a new image under the same tag does not (see
+[Floating image tags](#floating-image-tags)).
+
+**A failed migration is not retried.** The Job has `backoffLimit: 0`, `restartPolicy: Never` and
+no `ttlSecondsAfterFinished`, so it stays failed, and the service's new pods wait in `Init`, until
+someone looks. A migration that fails partway can leave state behind that a retry would step over:
+a failed `CREATE INDEX CONCURRENTLY IF NOT EXISTS` leaves an INVALID index, the retry's
+`IF NOT EXISTS` skips it, and dbmate records the migration as applied. Read the pod's log, clean up
+what it left, then ship a fixed image or rerun with the manual CronJob. For the same reason,
+migrations should not use `IF NOT EXISTS` with `CONCURRENTLY`: without it, a rerun fails with
+`already exists` instead of recording a broken index as done. The Job stays until a new one
+replaces it in the manifest, when Argo CD or Helm removes it.
 
 **Pods carry `app: gen3job`.** `common.db_netpolicy` grants
 database egress to `app in (<chart>, gen3job)`, so a migration pod without that label cannot reach
@@ -214,5 +225,5 @@ job logs in Loki.
 
 **Migrations connect as the role in `<chart>-dbcreds`**, through `DB_MIGRATION_*`, so that role
 owns the tables they create. `activeDeadlineSeconds` is deliberately unset - a
-container-create failure does not consume `backoffLimit`, so waiting on `dbcreated` is safe, but a
-deadline would kill the Job while it waits.
+container-create failure does not fail the pod, so waiting on `dbcreated` is safe even with no
+retries, but a deadline would kill the Job while it waits.
