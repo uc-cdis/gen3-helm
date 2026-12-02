@@ -115,7 +115,7 @@ config:
 
   # Canonical public base URL of this proxy (e.g. https://fhir.example.org/fhir).
   # Defaults to https://{global.hostname}{urlPrefix} when unset.
-  publicBaseUrl: ""
+  gen3FhirProxyBaseUrl: ""
 
   enablePrometheusMetrics: true
   prometheusMultiprocDir: /var/tmp/prometheus_metrics
