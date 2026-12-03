@@ -110,9 +110,11 @@ netPolicy:
   # -- (array) List of app labels that require ingress to this service
   ingressApps:
     - gen3-workflow
+    - revproxy
   # -- (array) List of apps that this app requires egress to
   egressApps:
     - gen3-workflow
+    - revproxy
 
 # Kubernetes-specific settings
 replicaCount: 1
