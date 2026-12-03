@@ -43,9 +43,11 @@ gen3-embeddings:
   enabled: true
   debug: true
   image:
-    repository: gen3_embeddings
-    tag: latest
-    pullPolicy: IfNotPresent
+    repository: quay.io/cdis/gen3_embeddings
+    # Always quote the tag: unquoted, a release tag like 2026.10 is read as a number and
+    # deploys image 2026.1.
+    tag: "main"
+    pullPolicy: Always
   postgres:
     password: REDACTED
     dbCreate: true
