@@ -191,6 +191,9 @@ ingress:
   aws:
     group: ""
     sslPolicy: "ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04"
+    mtls:
+      # -- (bool) Enable ALB mTLS passthrough on the 443 listener and per-route enforcement in nginx.
+      enabled: false
   # -- (bool) Whether to create the ingress
   enabled: false
   # -- (string) The ingress class name.
@@ -211,6 +214,21 @@ ingress:
   #  - secretName: chart-example-tls
   #    hosts:
   #      - chart-example.local
+
+mtls:
+  # -- (list) nginx location prefixes that require a verified client cert.
+  locations: []
+  #  - /user/xxx
+  # -- (string) PEM bundle of trusted client-cert CA(s). Public certs only, no keys.
+  caBundle: ""
+  # -- (string) Use an existing ConfigMap (key: ca.pem) instead of caBundle.
+  caBundleConfigMap: ""
+  verifier:
+    image:
+      repository: quay.io/cdis/mtls-verifier
+      tag: master
+    port: 8090
+    resources: {}
 
 # -- (map) Resource requests and limits for the containers in the pod
 resources:

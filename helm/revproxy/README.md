@@ -74,13 +74,21 @@ Published versions of this chart are listed in the
 | image.repository | string | `"quay.io/cdis/nginx"` | Docker repository. |
 | image.tag | string | `"master"` | Overrides the image tag whose default is the chart appVersion. |
 | imagePullSecrets | list | `[]` | Docker image pull secrets. |
-| ingress | map | `{"annotations":{},"aws":{"group":"","sslPolicy":"ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04"},"className":"","enabled":false,"hosts":[{"host":"chart-example.local","paths":[{"path":"/","pathType":"Prefix"}]}],"tls":[]}` | Configuration for revproxy ingress. |
+| ingress | map | `{"annotations":{},"aws":{"group":"","mtls":{"enabled":false},"sslPolicy":"ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04"},"className":"","enabled":false,"hosts":[{"host":"chart-example.local","paths":[{"path":"/","pathType":"Prefix"}]}],"tls":[]}` | Configuration for revproxy ingress. |
 | ingress.annotations | map | `{}` | Annotations to add to the ingress. |
+| ingress.aws.mtls.enabled | bool | `false` | Enable ALB mTLS passthrough on the 443 listener and per-route enforcement in nginx. |
 | ingress.className | string | `""` | The ingress class name. |
 | ingress.enabled | bool | `false` | Whether to create the ingress |
 | ingress.hosts | list | `[{"host":"chart-example.local","paths":[{"path":"/","pathType":"Prefix"}]}]` | Where to route the traffic. |
 | ingress.tls | list | `[]` | To secure an Ingress by specifying a secret that contains a TLS private key and certificate. |
 | metricsEnabled | bool | `nil` | Whether Metrics are enabled. |
+| mtls.caBundle | string | `""` | PEM bundle of trusted client-cert CA(s). Public certs only, no keys. |
+| mtls.caBundleConfigMap | string | `""` | Use an existing ConfigMap (key: ca.pem) instead of caBundle. |
+| mtls.locations | list | `[]` | nginx location prefixes that require a verified client cert. |
+| mtls.verifier.image.repository | string | `"quay.io/cdis/mtls-verifier"` |  |
+| mtls.verifier.image.tag | string | `"master"` |  |
+| mtls.verifier.port | int | `8090` |  |
+| mtls.verifier.resources | object | `{}` |  |
 | nameOverride | string | `""` | Override the name of the chart. |
 | netPolicy | map | `{"egressApps":["funnel","portal","sowerjob"],"ingressApps":["funnel","portal","sowerjob","ssjdispatcherjob"]}` | Configuration for network policies created by this chart. Only relevant if "global.netPolicy.enabled" is set to true |
 | netPolicy.egressApps | array | `["funnel","portal","sowerjob"]` | List of apps that this app requires egress to |
