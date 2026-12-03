@@ -116,6 +116,10 @@ spec:
               ports:
                 - containerPort: 80
               env:
+                {{- range $k, $v := .Values.env }}
+                - name: {{ $k }}
+                  value: {{ $v | quote }}
+                {{- end }}
                 - name: DB_HOST
                   valueFrom:
                     secretKeyRef:

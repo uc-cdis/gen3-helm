@@ -12,6 +12,7 @@ Published versions of this chart are listed in the
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
+| env | map | `{}` | Extra environment variables for the tube container, e.g. ES_AUTH_USERNAME / ES_AUTH_PASSWORD / ES_USE_SSL for an Elasticsearch that requires basic auth. |
 | esEndpoint | string | `"gen3-elasticsearch-master"` |  |
 | esGarbageCollect | map | `{"custom_image":null,"enabled":true,"schedule":"0 0 * * *","slack_webhook":"None"}` | Configuration options for es garbage cronjob. |
 | esGarbageCollect.custom_image | string | `nil` | To set a custom image for the es garbage collect cronjob. Default is the Gen3 Awshelper image. |

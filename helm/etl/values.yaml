@@ -52,6 +52,9 @@ resources:
 
 esEndpoint: gen3-elasticsearch-master
 
+# -- (map) Extra environment variables for the tube container, e.g. ES_AUTH_USERNAME / ES_AUTH_PASSWORD / ES_USE_SSL for an Elasticsearch that requires basic auth.
+env: {}
+
 etlMapping:
   mappings:
     - name: dev_case
