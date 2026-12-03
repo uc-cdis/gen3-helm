@@ -13,7 +13,7 @@ replicaCount: 2
 
 image:
   repository: quay.io/cdis/gen3-vectis
-  tag: qa-goproxy
+  tag: "main"
   pullPolicy: Always
 
 listenAddr: ":8080"

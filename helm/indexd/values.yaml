@@ -178,7 +178,7 @@ image:
   # -- (string) When to pull the image.
   pullPolicy: Always
   # -- (string) Overrides the image tag whose default is the chart appVersion.
-  tag: ""
+  tag: "master"
 
 # -- (list) Docker image pull secrets.
 imagePullSecrets: []

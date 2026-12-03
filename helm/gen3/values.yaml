@@ -312,7 +312,7 @@ hatchery:
         cpu-limit: "2"
         memory-limit: 3Gi
         name: "(Tutorials) Example Analysis Jupyter Lab Notebooks"
-        image: quay.io/cdis/jupyter-superslim:2.1.0
+        image: quay.io/cdis/jupyter-superslim:master
         env:
           FRAME_ANCESTORS: https://{{ .Values.global.hostname }}
         args:
@@ -438,7 +438,7 @@ postgresql:
   image:
     registry: quay.io
     repository: "cdis/docker-bitnami-pgvector"
-    tag: 16
+    tag: "master"
   primary:
     persistence:
       # -- (bool) Option to persist the dbs data.
@@ -463,7 +463,7 @@ mutatingWebhook:
   # -- (bool) Whether to deploy the mutating webhook service.
   enabled: false
   # -- (string) image
-  image: quay.io/cdis/node-affinity-daemonset:feat_pods
+  image: quay.io/cdis/node-affinity-daemonset:master
 
 # (optional) NeuVector Kubernetes Security Policy templates to protect Gen3
 #   NeuVector must be installed separately.
