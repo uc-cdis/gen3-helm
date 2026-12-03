@@ -18,19 +18,7 @@ Published versions of this chart are listed in the
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| AWSBatch.DisableReconciler | bool | `true` |  |
-| AWSBatch.JobDefinition | string | `"funnel-job-def"` |  |
-| AWSBatch.JobQueue | string | `"funnel-job-queue"` |  |
-| AWSBatch.Key | string | `""` |  |
-| AWSBatch.ReconcileRate | string | `"10s"` |  |
-| AWSBatch.Region | string | `""` |  |
-| AWSBatch.Secret | string | `""` |  |
-| AmazonS3.AWSConfig.Key | string | `""` |  |
-| AmazonS3.AWSConfig.MaxRetries | int | `10` |  |
-| AmazonS3.AWSConfig.Secret | string | `""` |  |
-| AmazonS3.Disabled | bool | `false` |  |
-| AmazonS3.SSE.CustomerKeyFile | string | `""` |  |
-| AmazonS3.SSE.KMSKey | string | `""` |  |
+| AmazonS3 | object | `{"AWSConfig":{"Key":"","MaxRetries":10,"Secret":""},"Disabled":false,"SSE":{"CustomerKeyFile":"","KMSKey":""}}` | ----------------------------------------------------------------------------- |
 | BoltDB | object | `{"Path":"./funnel-work-dir/funnel.db"}` | Local file database configuration. |
 | Compute | string | `"kubernetes"` |  |
 | Database | string | `"postgres"` |  |
@@ -41,20 +29,8 @@ Published versions of this chart are listed in the
 | DynamoDB.AWSConfig.Region | string | `""` |  |
 | DynamoDB.AWSConfig.Secret | string | `""` |  |
 | DynamoDB.TableBasename | string | `"funnel"` |  |
-| Elastic.IndexPrefix | string | `"funnel"` |  |
-| Elastic.URL | string | `"http://localhost:9200"` |  |
 | EventWriters[0] | string | `"postgres"` |  |
 | EventWriters[1] | string | `"log"` |  |
-| FTPStorage.Disabled | bool | `false` |  |
-| FTPStorage.Password | string | `"anonymous"` |  |
-| FTPStorage.Timeout | string | `"10s"` |  |
-| FTPStorage.User | string | `"anonymous"` |  |
-| GoogleStorage.CredentialsFile | string | `""` |  |
-| GoogleStorage.Disabled | bool | `false` |  |
-| GridEngine.Template | string | `"#!bin/bash\n#$ -N {{.TaskId}}\n#$ -o {{.WorkDir}}/funnel-stdout\n#$ -e {{.WorkDir}}/funnel-stderr\n#$ -l nodes=1\n{{if ne .Cpus 0 -}}\n{{printf \"#$ -pe mpi %d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"#$ -l h_vmem=%.0fG\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"#$ -l h_fsize=%.0fG\" .DiskGb}}\n{{- end}}\n\n{{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}\n"` |  |
-| GridEngine.TemplateFile | string | `""` |  |
-| HTCondor | object | `{"DisableReconciler":true,"ReconcileRate":"10s","Template":"universe = vanilla\ngetenv = True\nexecutable = {{.Executable}}\narguments = worker run --config {{.Config}} --task-id {{.TaskId}}\nlog = {{.WorkDir}}/condor-event-log\nerror = {{.WorkDir}}/funnel-stderr\noutput = {{.WorkDir}}/funnel-stdout\nshould_transfer_files = YES\nwhen_to_transfer_output = ON_EXIT_OR_EVICT\n{{if ne .Cpus 0 -}}\n{{printf \"request_cpus = %d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"request_memory = %.0f GB\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"request_disk = %.0f GB\" .DiskGb}}\n{{- end}}\n\nqueue\n","TemplateFile":""}` | HTCondor compute backend configuration. |
-| HTTPStorage.Timeout | string | `"30s"` |  |
 | Kafka.Topic | string | `"funnel"` |  |
 | Kubernetes.DisableJobCleanup | bool | `false` |  |
 | Kubernetes.DisableReconciler | bool | `false` |  |
@@ -87,7 +63,6 @@ Published versions of this chart are listed in the
 | Kubernetes.Worker.completions | int | `1` |  |
 | Kubernetes.Worker.restartPolicy | string | `"Never"` |  |
 | Kubernetes.WorkerTemplate | string | `""` |  |
-| LocalStorage | object | `{"AllowedDirs":["./"]}` | Local file system storage configuration. |
 | Logger.Formatter | string | `"json"` |  |
 | Logger.Level | string | `"debug"` |  |
 | Logger.OutputFile | string | `""` |  |
@@ -100,10 +75,6 @@ Published versions of this chart are listed in the
 | Node.Resources.RamGb | float | `0` |  |
 | Node.Timeout.disabled | bool | `true` |  |
 | Node.UpdateRate | string | `"5s"` |  |
-| PBS.DisableReconciler | bool | `true` |  |
-| PBS.ReconcileRate | string | `"10s"` |  |
-| PBS.Template | string | `"#!bin/bash\n#PBS -N {{.TaskId}}\n#PBS -o {{.WorkDir}}/funnel-stdout\n#PBS -e {{.WorkDir}}/funnel-stderr\n{{if ne .Cpus 0 -}}\n{{printf \"#PBS -l nodes=1:ppn=%d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"#PBS -l mem=%.0fgb\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"#PBS -l file=%.0fgb\" .DiskGb}}\n{{- end}}\n\n{{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}\n"` |  |
-| PBS.TemplateFile | string | `""` |  |
 | Plugins.Params.OidcClientId | string | `"FUNNEL_PLUGIN_OIDC_CLIENT_ID_PLACEHOLDER"` |  |
 | Plugins.Params.OidcClientSecret | string | `"FUNNEL_PLUGIN_OIDC_CLIENT_SECRET_PLACEHOLDER"` |  |
 | Plugins.Params.S3Url | string | `"FUNNEL_PLUGIN_S3URL_PLACEHOLDER"` |  |
@@ -126,18 +97,6 @@ Published versions of this chart are listed in the
 | Server.HTTPPort | string | `"8000"` |  |
 | Server.HostName | string | `"funnel"` |  |
 | Server.RPCPort | string | `"9090"` |  |
-| Slurm.DisableReconciler | bool | `true` |  |
-| Slurm.ReconcileRate | string | `"10s"` |  |
-| Slurm.Template | string | `"#!/bin/bash\n#SBATCH --job-name {{.TaskId}}\n#SBATCH --ntasks 1\n#SBATCH --error {{.WorkDir}}/funnel-stderr\n#SBATCH --output {{.WorkDir}}/funnel-stdout\n{{if ne .Cpus 0 -}}\n{{printf \"#SBATCH --cpus-per-task %d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"#SBATCH --mem %.0fGB\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"#SBATCH --tmp %.0fGB\" .DiskGb}}\n{{- end}}\n\n{{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}\n"` |  |
-| Slurm.TemplateFile | string | `""` |  |
-| Swift.AuthURL | string | `""` |  |
-| Swift.ChunkSizeBytes | int | `500000000` |  |
-| Swift.Disabled | bool | `false` |  |
-| Swift.Password | string | `""` |  |
-| Swift.RegionName | string | `""` |  |
-| Swift.TenantID | string | `""` |  |
-| Swift.TenantName | string | `""` |  |
-| Swift.UserName | string | `""` |  |
 | Worker.LeaveWorkDir | bool | `true` |  |
 | Worker.LogTailSize | int | `10000` |  |
 | Worker.LogUpdateRate | string | `"5s"` |  |

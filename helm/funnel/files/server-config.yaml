@@ -149,10 +149,6 @@ DynamoDB:
     Key: {{ .Values.DynamoDB.AWSConfig.Key }}
     Secret: {{ .Values.DynamoDB.AWSConfig.Secret }}
 
-Elastic:
-  IndexPrefix: {{ .Values.Elastic.IndexPrefix }}
-  URL: {{ .Values.Elastic.URL }}
-
 Datastore:
   Project: {{ .Values.Datastore.Project }}
   CredentialsFile: {{ .Values.Datastore.CredentialsFile }}

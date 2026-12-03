@@ -445,20 +445,6 @@ cleanup:
 # Storage
 # -------------------------------------------------------------------------------
 
-# If possible, credentials will be automatically discovered
-# from the environment.
-
-# -- Local file system storage configuration.
-LocalStorage:
-  # Whitelist of local directory paths which Funnel is allowed to access.
-  AllowedDirs:
-    - ./
-
-# HTTPStorage is used to download public files on the web via a GET request.
-HTTPStorage:
-  # Timeout for http(s) GET requests.
-  Timeout: 30s
-
 AmazonS3:
   Disabled: false
   # The maximum number of times that a request will be retried for failures.
@@ -484,31 +470,6 @@ AmazonS3:
 #     Key: ""
 #     Secret: ""
 #     KmsKeyID: ""
-
-GoogleStorage:
-  Disabled: false
-  # Path to account credentials file.
-  # Optional. If possible, credentials will be automatically discovered
-  # from the environment.
-  CredentialsFile: ""
-# Available backends: local, htcondor, slurm, pbs, gridengine, manual, aws-batch, kubernetes/Kube
-Swift:
-  Disabled: false
-  UserName: ""
-  Password: ""
-  AuthURL: ""
-  TenantName: ""
-  TenantID: ""
-  RegionName: ""
-  # 500 MB
-  ChunkSizeBytes: 500000000
-
-FTPStorage:
-  Disabled: false
-  Timeout: 10s
-  User: "anonymous"
-  Password: "anonymous"
-
 Server:
   # Hostname of the Funnel server.
   HostName: funnel
@@ -591,6 +552,7 @@ Node:
 
 Worker:
   # Files created during processing will be written in this directory.
+  #TODO: consider using this path for the working director -- WorkDir: /opt/funnel/funnel-work-dir
   WorkDir: ./funnel-work-dir
 
   # For low-level tuning.
@@ -634,12 +596,6 @@ DynamoDB:
     # AWS Secret Access Key
     Secret: ""
 
-Elastic:
-  # Prefix to use for indexes (task, events, nodes)
-  IndexPrefix: funnel
-  # URL of the elasticsearch server.
-  URL: http://localhost:9200
-
 # Google Cloud Datastore task database.
 Datastore:
   Project: ""
@@ -653,129 +609,3 @@ Datastore:
 
 Kafka:
   Topic: funnel
-
-# -------------------------------------------------------------------------------
-# Compute Backends
-# -------------------------------------------------------------------------------
-
-# -- HTCondor compute backend configuration.
-HTCondor:
-  # Turn off task state reconciler. When enabled, Funnel communicates with the HPC
-  # scheduler to find tasks that are stuck in a queued state or errored and
-  # updates the task state accordingly.
-  DisableReconciler: true
-  # ReconcileRate is how often the compute backend compares states in Funnel's backend
-  # to those reported by the backend
-  ReconcileRate: 10s
-  TemplateFile: ""
-  Template: |
-    universe = vanilla
-    getenv = True
-    executable = {{.Executable}}
-    arguments = worker run --config {{.Config}} --task-id {{.TaskId}}
-    log = {{.WorkDir}}/condor-event-log
-    error = {{.WorkDir}}/funnel-stderr
-    output = {{.WorkDir}}/funnel-stdout
-    should_transfer_files = YES
-    when_to_transfer_output = ON_EXIT_OR_EVICT
-    {{if ne .Cpus 0 -}}
-    {{printf "request_cpus = %d" .Cpus}}
-    {{- end}}
-    {{if ne .RamGb 0.0 -}}
-    {{printf "request_memory = %.0f GB" .RamGb}}
-    {{- end}}
-    {{if ne .DiskGb 0.0 -}}
-    {{printf "request_disk = %.0f GB" .DiskGb}}
-    {{- end}}
-
-    queue
-
-PBS:
-  # Turn off task state reconciler. When enabled, Funnel communicates with the HPC
-  # scheduler to find tasks that are stuck in a queued state or errored and
-  # updates the task state accordingly.
-  DisableReconciler: true
-  # ReconcileRate is how often the compute backend compares states in Funnel's backend
-  # to those reported by the backend
-  ReconcileRate: 10s
-  TemplateFile: ""
-  Template: |
-    #!bin/bash
-    #PBS -N {{.TaskId}}
-    #PBS -o {{.WorkDir}}/funnel-stdout
-    #PBS -e {{.WorkDir}}/funnel-stderr
-    {{if ne .Cpus 0 -}}
-    {{printf "#PBS -l nodes=1:ppn=%d" .Cpus}}
-    {{- end}}
-    {{if ne .RamGb 0.0 -}}
-    {{printf "#PBS -l mem=%.0fgb" .RamGb}}
-    {{- end}}
-    {{if ne .DiskGb 0.0 -}}
-    {{printf "#PBS -l file=%.0fgb" .DiskGb}}
-    {{- end}}
-
-    {{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}
-
-GridEngine:
-  TemplateFile: ""
-  Template: |
-    #!bin/bash
-    #$ -N {{.TaskId}}
-    #$ -o {{.WorkDir}}/funnel-stdout
-    #$ -e {{.WorkDir}}/funnel-stderr
-    #$ -l nodes=1
-    {{if ne .Cpus 0 -}}
-    {{printf "#$ -pe mpi %d" .Cpus}}
-    {{- end}}
-    {{if ne .RamGb 0.0 -}}
-    {{printf "#$ -l h_vmem=%.0fG" .RamGb}}
-    {{- end}}
-    {{if ne .DiskGb 0.0 -}}
-    {{printf "#$ -l h_fsize=%.0fG" .DiskGb}}
-    {{- end}}
-
-    {{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}
-
-Slurm:
-  # Turn off task state reconciler. When enabled, Funnel communicates with the HPC
-  # scheduler to find tasks that are stuck in a queued state or errored and
-  # updates the task state accordingly.
-  DisableReconciler: true
-  # ReconcileRate is how often the compute backend compares states in Funnel's backend
-  # to those reported by the backend
-  ReconcileRate: 10s
-  TemplateFile: ""
-  Template: |
-    #!/bin/bash
-    #SBATCH --job-name {{.TaskId}}
-    #SBATCH --ntasks 1
-    #SBATCH --error {{.WorkDir}}/funnel-stderr
-    #SBATCH --output {{.WorkDir}}/funnel-stdout
-    {{if ne .Cpus 0 -}}
-    {{printf "#SBATCH --cpus-per-task %d" .Cpus}}
-    {{- end}}
-    {{if ne .RamGb 0.0 -}}
-    {{printf "#SBATCH --mem %.0fGB" .RamGb}}
-    {{- end}}
-    {{if ne .DiskGb 0.0 -}}
-    {{printf "#SBATCH --tmp %.0fGB" .DiskGb}}
-    {{- end}}
-
-    {{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}
-
-# AWSBatch describes the configuration for the AWS Batch compute backend.
-AWSBatch:
-  # Turn off task state reconciler. When enabled, Funnel communicates with AWS Batch
-  # to find tasks that never started and updates task state accordingly.
-  DisableReconciler: true
-  # ReconcileRate is how often the compute backend compares states in Funnel's backend
-  # to those reported by AWS Batch
-  ReconcileRate: 10s
-  # JobDefinition can be either a name or the Amazon Resource Name (ARN).
-  JobDefinition: "funnel-job-def"
-  # JobQueue can be either a name or the Amazon Resource Name (ARN).
-  JobQueue: "funnel-job-queue"
-  # AWS region of the specified job queue and to create the job definition in
-  Region: ""
-  Key: ""
-  Secret: ""
