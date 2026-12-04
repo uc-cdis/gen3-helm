@@ -428,7 +428,47 @@ Kubernetes:
   # Funnel Worker + Executor storage (S3 bucket)
   Storage:
     # type: either "mountpoint_s3" or "s3files"
-    type: mountpoint_s3
+    # type: mountpoint_s3
+    WorkspaceVolume: workspace
+    volumeMounts:
+      - name: workspace        # worker-only view of the whole bucket; MountedRead reads from here
+        mountPath: /mnt/s3
+        readOnly: true
+    volumeClaimTemplates:
+      - metadata:
+          name: workspace      # Funnel creates the PVC as "<taskId>-workspace"
+        spec:
+          storageClassName: ""
+          volumeName: funnel-worker-pv-{{.TaskId}}
+          accessModes: [ReadWriteMany]
+          resources:
+            requests:
+              storage: 10Mi
+    persistentVolumeTemplates:
+      - apiVersion: v1
+        kind: PersistentVolume
+        metadata:
+          name: funnel-worker-pv-{{.TaskId}}
+        spec:
+          storageClassName: ""
+          accessModes: [ReadWriteMany]
+          persistentVolumeReclaimPolicy: Retain
+          capacity:
+            storage: 10Mi
+          mountOptions:
+            - allow-delete
+            - allow-overwrite
+            - incremental-upload
+            - allow-other
+            - region={{.Region}}
+            - file-mode=0755
+          csi:
+            driver: s3.csi.aws.com
+            volumeHandle: s3-csi-{{.TaskId}}
+            volumeAttributes:
+              bucketName: "{{.Bucket}}"
+              authenticationSource: pod
+              stsRegion: us-east-1
 # cleanup configures an optional CronJob that runs `funnel kubernetes cleanup`
 # to delete orphaned Funnel-managed Kubernetes resources. It is intentionally
 # turned off by default; set cleanup.enabled=true to enable it.
@@ -552,8 +592,7 @@ Node:
 
 Worker:
   # Files created during processing will be written in this directory.
-  #TODO: consider using this path for the working director -- WorkDir: /opt/funnel/funnel-work-dir
-  WorkDir: ./funnel-work-dir
+  WorkDir: /opt/funnel/funnel-work-dir
 
   # For low-level tuning.
   # How often to poll for cancel signals
