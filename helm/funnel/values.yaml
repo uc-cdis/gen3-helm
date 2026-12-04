@@ -143,7 +143,7 @@ image:
       # -- (string) The Docker image repository for the Funnel init/plugin container.
       image: quay.io/cdis/funnel-gen3-plugin
       # -- (string) The Docker image tag for the Funnel init/plugin container.
-      tag: main-gen3
+      tag: funnel-v0.12.3
       # -- (string) When to pull the image. This value should be "Always" to ensure the latest image is used.
       pullPolicy: Always
       # -- (list) Arguments to pass to the init container.
@@ -433,7 +433,6 @@ Kubernetes:
     volumeMounts:
       - name: workspace        # worker-only view of the whole bucket; MountedRead reads from here
         mountPath: /mnt/s3
-        readOnly: true
     volumeClaimTemplates:
       - metadata:
           name: workspace      # Funnel creates the PVC as "<taskId>-workspace"

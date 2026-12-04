@@ -84,7 +84,7 @@ spec:
         - -c
         args:
         - |
-          funnel worker run --config /etc/config/funnel-worker.yaml --taskID {{`{{.TaskId}}`}}
+          echo sleeping_10_sec && sleep 30 && funnel worker run --config /etc/config/funnel-worker.yaml --taskID {{`{{.TaskId}}`}}
         resources:
           requests:
             cpu: {{ .Values.resources.requests.cpu }}
