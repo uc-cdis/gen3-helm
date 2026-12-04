@@ -45,6 +45,13 @@ Kubernetes:
     {{- end }}
     {{- end }}
 
+{{- with .Values.Kubernetes.Storage }}
+  # Worker + Executor storage. Rendered with toYaml (not tpl) so Funnel
+  # placeholders such as {{`{{.TaskId}}`}} reach Funnel unchanged.
+  Storage:
+{{ toYaml . | indent 4 }}
+{{- end }}
+
   # Worker Job
   WorkerTemplate: |
 {{ tpl ((.Values.Kubernetes.WorkerTemplate | default (.Files.Get "files/worker-job.yaml"))) . | indent 4 }}
