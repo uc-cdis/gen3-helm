@@ -36,6 +36,10 @@ spec:
             - name: DISABLED_EXTENSIONS
               value: {{ join "," .Values.disabledExtensions | quote }}
             {{- end }}
+            {{- if .Values.blockedPathPrefixes }}
+            - name: BLOCKED_PATH_PREFIXES
+              value: {{ join "," .Values.blockedPathPrefixes | quote }}
+            {{- end }}
           ports:
             - name: http
               containerPort: 8080
