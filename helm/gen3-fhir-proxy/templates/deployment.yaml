@@ -88,8 +88,6 @@ spec:
               value: {{ .Values.config.fhirBackendType | default "" | quote }}
             - name: FHIR_BACKEND_GCP_SA_CREDS
               value: {{ .Values.config.fhirBackendGcpSaCreds | default "" | quote }}
-            - name: GOOGLE_APPLICATION_CREDENTIALS
-              value: {{ .Values.config.fhirBackendGcpSaCreds | default "" | quote }}
             - name: GEN3_FHIR_PROXY_BASE_URL
               value: {{ .Values.config.gen3FhirProxyBaseUrl | default (printf "https://%s%s" .Values.global.hostname .Values.config.urlPrefix) | quote }}
             - name: ARBORIST_URL
