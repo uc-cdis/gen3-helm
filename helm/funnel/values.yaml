@@ -454,20 +454,28 @@ Kubernetes:
           persistentVolumeReclaimPolicy: Retain
           capacity:
             storage: 10Mi
+          # mountOptions:
+          #   - allow-delete
+          #   - allow-overwrite
+          #   - incremental-upload
+          #   - allow-other
+          #   - region={{.Region}}
+          #   - file-mode=0755
+          # csi:
+          #   driver: s3.csi.aws.com
+          #   volumeHandle: s3-csi-{{.TaskId}}
+          #   volumeAttributes:
+          #     bucketName: "{{.Bucket}}"
+          #     authenticationSource: pod
+          #     stsRegion: us-east-1
           mountOptions:
-            - allow-delete
-            - allow-overwrite
-            - incremental-upload
-            - allow-other
-            - region={{.Region}}
-            - file-mode=0755
+            - tls
+            - noresvport
           csi:
-            driver: s3.csi.aws.com
-            volumeHandle: s3-csi-{{.TaskId}}
+            driver: efs.csi.aws.com
+            volumeHandle: s3files:__S3FILES_FILESYSTEM_ID__
             volumeAttributes:
-              bucketName: "{{.Bucket}}"
-              authenticationSource: pod
-              stsRegion: us-east-1
+              encryptInTransit: "true"
 # cleanup configures an optional CronJob that runs `funnel kubernetes cleanup`
 # to delete orphaned Funnel-managed Kubernetes resources. It is intentionally
 # turned off by default; set cleanup.enabled=true to enable it.
