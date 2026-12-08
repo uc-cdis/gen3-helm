@@ -22,6 +22,17 @@ listenAddr: ":8080"
 # Example: {"allowedSpecs":["python3"],"costPerHour":{"python3":0.0}}
 jegKernelSpecPolicy: ""
 
+# -- (list) JupyterLab plugin ids to disable in every JupyterLab page (/lab, /doc)
+# served to a browser, which hides the matching UI. The proxy adds them to the
+# page config's disabledExtensions, since page loads through
+# /api/workspace-assets/remote/lab no longer pass through the frontend.
+# Default is none. To hide the download, notebook export and Workspaces menu UI set:
+#   - "@jupyterlab/docmanager-extension:download"
+#   - "@jupyterlab/filebrowser-extension:download"
+#   - "@jupyterlab/notebook-extension:export"
+#   - "@jupyterlab/workspaces-extension:menu"
+disabledExtensions: []
+
 resources:
   requests:
     cpu: "50m"
