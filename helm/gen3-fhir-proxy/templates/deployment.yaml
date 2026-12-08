@@ -95,7 +95,7 @@ spec:
             - name: FHIR_BACKEND_TYPE
               value: {{ .Values.config.fhirBackendType | default "" | quote }}
             - name: FHIR_BACKEND_GCP_SA_CREDS
-              value: {{ if .Values.externalSecrets.fhirCreds }}/var/secrets/fhir-creds/service-account.json{{ else }}{{ .Values.config.fhirBackendGcpSaCreds | default "" }}{{ end | quote }}
+              value: {{ ternary "/var/secrets/fhir-creds/service-account.json" (.Values.config.fhirBackendGcpSaCreds | default "") (not (empty .Values.externalSecrets.fhirCreds)) | quote }}
             - name: GEN3_FHIR_PROXY_BASE_URL
               value: {{ .Values.config.gen3FhirProxyBaseUrl | default (printf "https://%s%s" .Values.global.hostname .Values.config.urlPrefix) | quote }}
             - name: ARBORIST_URL
