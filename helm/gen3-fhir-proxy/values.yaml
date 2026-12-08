@@ -55,9 +55,9 @@ affinity:
           topologyKey: "kubernetes.io/hostname"
 
 image:
-  repository: gen3-fhir-proxy
+  repository: quay.io/cdis/gen3-fhir-proxy
   pullPolicy: IfNotPresent
-  tag: dev
+  tag: ""
 
 externalSecrets:
   fhirCreds: ""

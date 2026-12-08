@@ -52,8 +52,8 @@ Published versions of this chart are listed in the
 | global.topologySpread.maxSkew | int | `1` |  |
 | global.topologySpread.topologyKey | string | `"topology.kubernetes.io/zone"` |  |
 | image.pullPolicy | string | `"IfNotPresent"` |  |
-| image.repository | string | `"gen3-fhir-proxy"` |  |
-| image.tag | string | `"dev"` |  |
+| image.repository | string | `"quay.io/cdis/gen3-fhir-proxy"` |  |
+| image.tag | string | `""` |  |
 | metricsEnabled | bool | `true` |  |
 | netPolicy.egressApps[0] | string | `"arborist"` |  |
 | netPolicy.ingressApps[0] | string | `"revproxy"` |  |
