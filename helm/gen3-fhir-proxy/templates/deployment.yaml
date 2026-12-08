@@ -31,7 +31,8 @@ spec:
           {{- $metricsEnabled = true }}
         {{- end }}
         {{- if $metricsEnabled }}
-        {{- include "common.grafanaAnnotations" . | nindent 8 }}
+        prometheus.io/scrape: "true"
+        prometheus.io/path: /metrics
         prometheus.io/port: "{{ .Values.service.targetPort }}"
         {{- end }}
     spec:
