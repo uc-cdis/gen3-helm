@@ -19,6 +19,7 @@ Published versions of this chart are listed in the
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | deploymentNamespace | string | `""` |  |
+| disabledExtensions | list | `[]` | JupyterLab plugin ids to disable in every JupyterLab page (/lab, /doc) served to a browser, which hides the matching UI. The proxy adds them to the page config's disabledExtensions, since page loads through /api/workspace-assets/remote/lab no longer pass through the frontend. Default is none. To hide the download, notebook export and Workspaces menu UI set:   - "@jupyterlab/docmanager-extension:download"   - "@jupyterlab/filebrowser-extension:download"   - "@jupyterlab/notebook-extension:export"   - "@jupyterlab/workspaces-extension:menu" |
 | image.pullPolicy | string | `"Always"` |  |
 | image.repository | string | `"quay.io/cdis/gen3-vectis"` |  |
 | image.tag | string | `"main"` |  |
