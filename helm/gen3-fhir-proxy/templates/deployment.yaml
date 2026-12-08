@@ -2,10 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: gen3-fhir-proxy-deployment
-  {{- with .Values.podAnnotations }}
-  annotations:
-    {{- toYaml . | nindent 4 }}
-  {{- end }}
   labels:
     {{- include "gen3-fhir-proxy.labels" . | nindent 4 }}
 spec:
@@ -27,6 +23,9 @@ spec:
         netnolimit: "yes"
         public: "yes"
       annotations:
+        {{- with .Values.podAnnotations }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
         {{- $metricsEnabled := .Values.metricsEnabled }}
         {{- if eq $metricsEnabled nil }}
           {{- $metricsEnabled = true }}
@@ -44,13 +43,18 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
 
-      {{- if or .Values.volumes .Values.extraVolumes }}
+      {{- if or .Values.volumes .Values.extraVolumes .Values.externalSecrets.fhirCreds }}
       volumes:
         {{- with .Values.volumes }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
         {{- with .Values.extraVolumes }}
         {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if .Values.externalSecrets.fhirCreds }}
+        - name: fhir-creds
+          secret:
+            secretName: fhir-creds
         {{- end }}
       {{- end }}
 
@@ -63,13 +67,18 @@ spec:
               name: http
               protocol: TCP
 
-          {{- if or .Values.volumeMounts .Values.extraVolumeMounts }}
+          {{- if or .Values.volumeMounts .Values.extraVolumeMounts .Values.externalSecrets.fhirCreds }}
           volumeMounts:
             {{- with .Values.volumeMounts }}
             {{- toYaml . | nindent 12 }}
             {{- end }}
             {{- with .Values.extraVolumeMounts }}
             {{- toYaml . | nindent 12 }}
+            {{- end }}
+            {{- if .Values.externalSecrets.fhirCreds }}
+            - name: fhir-creds
+              mountPath: /var/secrets/fhir-creds
+              readOnly: true
             {{- end }}
           {{- end }}
 
@@ -86,7 +95,7 @@ spec:
             - name: FHIR_BACKEND_TYPE
               value: {{ .Values.config.fhirBackendType | default "" | quote }}
             - name: FHIR_BACKEND_GCP_SA_CREDS
-              value: {{ .Values.config.fhirBackendGcpSaCreds | default "" | quote }}
+              value: {{ if .Values.externalSecrets.fhirCreds }}/var/secrets/fhir-creds/service-account.json{{ else }}{{ .Values.config.fhirBackendGcpSaCreds | default "" }}{{ end | quote }}
             - name: GEN3_FHIR_PROXY_BASE_URL
               value: {{ .Values.config.gen3FhirProxyBaseUrl | default (printf "https://%s%s" .Values.global.hostname .Values.config.urlPrefix) | quote }}
             - name: ARBORIST_URL
