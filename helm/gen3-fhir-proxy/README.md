@@ -34,7 +34,7 @@ Published versions of this chart are listed in the
 | config.isUpstreamCallerTrustedReverseProxy | bool | `true` |  |
 | config.otelExporterOtlpEndpoint | string | `"http://127.0.0.1:4318"` |  |
 | config.prometheusMultiprocDir | string | `"/var/tmp/prometheus_metrics"` |  |
-| config.urlPrefix | string | `""` |  |
+| config.urlPrefix | string | `"/fhir"` |  |
 | criticalService | string | `"false"` |  |
 | externalSecrets.fhirCreds | string | `""` |  |
 | global.autoscaling.averageCPUValue | string | `"500m"` |  |
