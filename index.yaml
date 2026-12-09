@@ -11056,6 +11056,219 @@ entries:
   gen3:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-09T20:13:40.834327629Z"
+    dependencies:
+    - condition: access-backend.enabled
+      name: access-backend
+      repository: file://../access-backend
+      version: 0.1.28
+    - condition: ambassador.enabled
+      name: ambassador
+      repository: file://../ambassador
+      version: 0.1.45
+    - condition: arborist.enabled
+      name: arborist
+      repository: file://../arborist
+      version: 0.1.42
+    - condition: argo-wrapper.enabled
+      name: argo-wrapper
+      repository: file://../argo-wrapper
+      version: 0.1.40
+    - condition: audit.enabled
+      name: audit
+      repository: file://../audit
+      version: 0.1.52
+    - condition: aws-es-proxy.enabled
+      name: aws-es-proxy
+      repository: file://../aws-es-proxy
+      version: 0.1.50
+    - condition: aws-sigv4-proxy.enabled
+      name: aws-sigv4-proxy
+      repository: file://../aws-sigv4-proxy
+      version: 0.1.10
+    - condition: cedar.enabled
+      name: cedar
+      repository: file://../cedar
+      version: 0.1.36
+    - condition: cohort-middleware.enabled
+      name: cohort-middleware
+      repository: file://../cohort-middleware
+      version: 0.1.31
+    - name: common
+      repository: file://../common
+      version: 0.1.43
+    - condition: dashboard.enabled
+      name: dashboard
+      repository: file://../dashboard
+      version: 0.1.29
+    - condition: datareplicate.enabled
+      name: datareplicate
+      repository: file://../datareplicate
+      version: 0.1.31
+    - condition: data-upload-cron.enabled
+      name: data-upload-cron
+      repository: file://../data-upload-cron
+      version: 0.1.13
+    - condition: etl.enabled
+      name: etl
+      repository: file://../etl
+      version: 0.1.25
+    - condition: frontend-framework.enabled
+      name: frontend-framework
+      repository: file://../frontend-framework
+      version: 0.1.39
+    - condition: fence.enabled
+      name: fence
+      repository: file://../fence
+      version: 0.1.87
+    - condition: gen3-workflow.enabled
+      name: funnel
+      repository: file://../funnel
+      version: 0.1.45
+    - condition: gen3-embeddings.enabled
+      name: gen3-embeddings
+      repository: file://../gen3-embeddings
+      version: 0.1.6
+    - condition: gen3-user-data-library.enabled
+      name: gen3-user-data-library
+      repository: file://../gen3-user-data-library
+      version: 0.1.25
+    - condition: gen3-workflow.enabled
+      name: gen3-workflow
+      repository: file://../gen3-workflow
+      version: 0.1.39
+    - condition: guppy.enabled
+      name: guppy
+      repository: file://../guppy
+      version: 0.1.47
+    - condition: hatchery.enabled
+      name: hatchery
+      repository: file://../hatchery
+      version: 0.1.82
+    - condition: heal-cronjobs.enabled
+      name: heal-cronjobs
+      repository: file://../heal-cronjobs
+      version: 0.1.2
+    - condition: indexd.enabled
+      name: indexd
+      repository: file://../indexd
+      version: 0.1.58
+    - condition: manifestservice.enabled
+      name: manifestservice
+      repository: file://../manifestservice
+      version: 0.1.53
+    - condition: metadata.enabled
+      name: metadata
+      repository: file://../metadata
+      version: 0.1.57
+    - condition: peregrine.enabled
+      name: peregrine
+      repository: file://../peregrine
+      version: 0.1.49
+    - condition: portal.enabled
+      name: portal
+      repository: file://../portal
+      version: 0.1.70
+    - condition: requestor.enabled
+      name: requestor
+      repository: file://../requestor
+      version: 0.1.42
+    - condition: revproxy.enabled
+      name: revproxy
+      repository: file://../revproxy
+      version: 0.1.83
+    - condition: sheepdog.enabled
+      name: sheepdog
+      repository: file://../sheepdog
+      version: 0.1.52
+    - condition: ssjdispatcher.enabled
+      name: ssjdispatcher
+      repository: file://../ssjdispatcher
+      version: 0.1.56
+    - condition: sower.enabled
+      name: sower
+      repository: file://../sower
+      version: 0.1.54
+    - condition: wts.enabled
+      name: wts
+      repository: file://../wts
+      version: 0.1.48
+    - condition: zendesk-wrapper.enabled
+      name: zendesk-wrapper
+      repository: file://../zendesk-wrapper
+      version: 0.1.9
+    - condition: global.netPolicy.enabled
+      name: gen3-network-policies
+      repository: file://../gen3-network-policies
+      version: 0.1.6
+    - condition: dicom-server.enabled
+      name: dicom-server
+      repository: file://../dicom-server
+      version: 0.1.39
+    - condition: ohif-viewer.enabled
+      name: ohif-viewer
+      repository: file://../ohif-viewer
+      version: 0.1.22
+    - condition: orthanc.enabled
+      name: orthanc
+      repository: file://../orthanc
+      version: 0.1.23
+    - condition: gen3-analysis.enabled
+      name: gen3-analysis
+      repository: file://../gen3-analysis
+      version: 0.1.19
+    - condition: ohdsi-atlas.enabled
+      name: ohdsi-atlas
+      repository: file://../ohdsi-atlas
+      version: 0.1.4
+    - condition: ohdsi-webapi.enabled
+      name: ohdsi-webapi
+      repository: file://../ohdsi-webapi
+      version: 0.1.13
+    - condition: global.dev
+      name: elasticsearch
+      repository: https://helm.elastic.co
+      version: 7.10.2
+    - condition: global.dev
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 11.9.13
+    - condition: neuvector.enabled
+      name: neuvector
+      repository: file://../neuvector
+      version: 0.1.3
+    - condition: jeg.enabled
+      name: jeg
+      repository: file://../jeg
+      version: 0.1.9
+    - condition: workspace-proxy.enabled
+      name: workspace-proxy
+      repository: file://../workspace-proxy
+      version: 0.1.12
+    - condition: vectis-overlays.enabled
+      name: vectis-overlays
+      repository: file://../vectis-overlays
+      version: 0.1.9
+    description: Helm chart to deploy Gen3 Data Commons
+    digest: 92b1c1ad90f47fae6a09e4aa2b1f6c3b74185d91dc3512fb6ad0240d44898072
+    maintainers:
+    - email: ahilt@uchicago.edu
+      name: ahilt
+    - email: ajoa@uchicago.edu
+      name: ajoaugustine
+    - email: emalinowski@uchicago.edu
+      name: emalinowski
+    - email: elisemcastle@uchicago.edu
+      name: EliseCastle23
+    - email: qureshi@uchicago.edu
+      name: jawadqur
+    name: gen3
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/gen3-0.3.137/gen3-0.3.137.tgz
+    version: 0.3.137
+  - apiVersion: v2
+    appVersion: master
     created: "2026-12-03T17:48:26.767505052Z"
     dependencies:
     - condition: access-backend.enabled
@@ -82281,6 +82494,20 @@ entries:
   revproxy:
   - apiVersion: v2
     appVersion: master
+    created: "2026-12-09T20:13:41.076305418Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.43
+    description: A Helm chart for gen3 revproxy
+    digest: 68e85a6cddfbe9e08773fec91d24d462789e005d07b8aaf407d66b27d869451b
+    name: revproxy
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/revproxy-0.1.83/revproxy-0.1.83.tgz
+    version: 0.1.83
+  - apiVersion: v2
+    appVersion: master
     created: "2026-12-03T17:48:31.792524194Z"
     dependencies:
     - name: common
@@ -85885,6 +86112,22 @@ entries:
   workspace-proxy:
   - apiVersion: v2
     appVersion: "1.0"
+    created: "2026-12-09T20:13:41.303438938Z"
+    dependencies:
+    - name: common
+      repository: file://../common
+      version: 0.1.43
+    description: 'Per-user workspace HTTP/WebSocket router for gen3 vectis. Replaces
+      Emissary/Ambassador. Reads Service annotations written by Hatchery to resolve
+      each user''s workspace upstream, then proxies traffic from revproxy. '
+    digest: 334fad298ad17ffdf1af1d161b548e0ebf1fd6281fd3d477e21a7a9c587eb3b9
+    name: workspace-proxy
+    type: application
+    urls:
+    - https://github.com/uc-cdis/gen3-helm/releases/download/workspace-proxy-0.1.12/workspace-proxy-0.1.12.tgz
+    version: 0.1.12
+  - apiVersion: v2
+    appVersion: "1.0"
     created: "2026-12-03T17:48:33.001233975Z"
     dependencies:
     - name: common
@@ -87043,4 +87286,4 @@ entries:
     urls:
     - https://github.com/uc-cdis/gen3-helm/releases/download/zendesk-wrapper-0.1.0/zendesk-wrapper-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-03T17:48:33.590928338Z"
+generated: "2026-12-09T20:13:41.305852099Z"
