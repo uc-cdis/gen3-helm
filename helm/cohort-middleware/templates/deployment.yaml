@@ -16,7 +16,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include (print $.Template.BasePath "/secrets.yaml") . | sha256sum }}
+        checksum/config: {{ printf "%s%s" (include (print $.Template.BasePath "/secrets.yaml") .) (include (print $.Template.BasePath "/configmap.yaml") .) | sha256sum }}
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
@@ -33,8 +33,13 @@ spec:
       {{- end }}
       volumes:
         - name: cohort-middleware-g3auto
+          {{- if .Values.atlasDbCredsSecret }}
+          configMap:
+            name: cohort-middleware-config
+          {{- else }}
           secret:
-            secretName: cohort-middleware-g3auto             
+            secretName: cohort-middleware-g3auto
+          {{- end }}
       #serviceAccountName: {{ include "cohort-middleware.serviceAccountName" . }}
       serviceAccountName: default
       automountServiceAccountToken: false
@@ -51,6 +56,33 @@ spec:
               value: "release"
             - name: PORT
               value: "8080"
+            {{- if .Values.atlasDbCredsSecret }}
+            - name: ATLAS_DB_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.atlasDbCredsSecret }}
+                  key: host
+            - name: ATLAS_DB_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.atlasDbCredsSecret }}
+                  key: port
+            - name: ATLAS_DB_DB
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.atlasDbCredsSecret }}
+                  key: database
+            - name: ATLAS_DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.atlasDbUserSecret | default .Values.atlasDbCredsSecret }}
+                  key: username
+            - name: ATLAS_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.atlasDbUserSecret | default .Values.atlasDbCredsSecret }}
+                  key: password
+            {{- end }}
           volumeMounts:
             - name: cohort-middleware-g3auto
               readOnly: true

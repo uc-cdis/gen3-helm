@@ -42,7 +42,12 @@ Published versions of this chart are listed in the
 | image.tag | string | `"2.15.0-DEV"` |  |
 | nginx.repository | string | `"quay.io/cdis/nginx"` |  |
 | nginx.tag | string | `"master"` |  |
-| postgres | map | `{"database":null,"dbCreate":null,"host":"","password":null,"port":"5432","separate":false,"username":null}` | Postgres database configuration. If db does not exist in postgres cluster and dbCreate is set to true then these databases will be created for you |
+| postgres | map | `{"appUser":{"enabled":false,"generateSecret":false,"readOnly":false,"username":null},"database":null,"dbCreate":null,"host":"","password":null,"port":"5432","separate":false,"username":null}` | Postgres database configuration. If db does not exist in postgres cluster and dbCreate is set to true then these databases will be created for you |
+| postgres.appUser | map | `{"enabled":false,"generateSecret":false,"readOnly":false,"username":null}` | Optional second DB role (e.g. read-only for cohort-middleware), created by the dbcreate Job; credentials in the ohdsi-webapi-app-dbcreds secret. See helm/common/templates/_db_app_user.tpl. |
+| postgres.appUser.enabled | bool | `false` | Create the role. |
+| postgres.appUser.generateSecret | bool | `false` | The Job creates/owns ohdsi-webapi-app-dbcreds (random password, re-synced to the role on every run) instead of Helm, External Secrets or PushSecret. |
+| postgres.appUser.readOnly | bool | `false` | Grant SELECT on all of the owner's schemas, including tables created later by migrations. |
+| postgres.appUser.username | string | `nil` | Role name. Postgres roles are cluster-wide, so make it unique per commons. |
 | postgres.database | string | `nil` | Database name for postgres. This is a service override, defaults to <serviceName>-<releaseName> |
 | postgres.dbCreate | bool | `nil` | Whether the database should be created. Default to global.postgres.dbCreate |
 | postgres.host | string | `""` | Hostname for postgres server. This is a service override, defaults to global.postgres.host |
