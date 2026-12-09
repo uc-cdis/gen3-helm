@@ -31,6 +31,8 @@ Published versions of this chart are listed in the
 | affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.labelSelector.matchExpressions[0].values[0] | string | `"cohort-middleware"` |  |
 | affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.topologyKey | string | `"kubernetes.io/hostname"` |  |
 | affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].weight | int | `25` |  |
+| atlasDbCredsSecret | string | `""` | Name of an existing k8s secret with keys host, port, database, username, password (e.g. "ohdsi-webapi-dbcreds"). When set, Atlas DB creds are injected as ATLAS_DB_* env vars and the non-secret config is rendered to a ConfigMap; the cohort-middleware-g3auto secret is not used. Requires an image with env var config support (uc-cdis/cohort-middleware#146). |
+| atlasDbUserSecret | string | `""` | Optional secret with keys username, password (e.g. "ohdsi-webapi-app-dbcreds", a read-only role). Overrides the username/password from atlasDbCredsSecret; host/port/db still come from it. |
 | autoscaling | object | `{}` |  |
 | config.arboristEndpoint | string | `"http://arborist-service"` |  |
 | config.atlasDbHost | string | `""` |  |

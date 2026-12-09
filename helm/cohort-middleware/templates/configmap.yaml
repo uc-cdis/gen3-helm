@@ -1,0 +1,19 @@
+{{- if .Values.atlasDbCredsSecret }}
+# Non-secret settings only; Atlas DB creds come from env (see deployment).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cohort-middleware-config
+  labels:
+    {{- include "cohort-middleware.labels" . | nindent 4 }}
+data:
+  development.yaml: |-
+    arborist_endpoint: "{{ .Values.config.arboristEndpoint }}"
+    global_reader_role: "{{ .Values.config.globalReaderRole }}"
+    atlas_db:
+      schema: "{{ .Values.config.schema }}"
+    # optional validation config:
+    validate:
+      single_observation_for_concept_ids:
+        - '2000007027'
+{{- end }}
