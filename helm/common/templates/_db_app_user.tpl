@@ -152,9 +152,15 @@ spec:
 # Created once with a random password; the role password is re-synced to it on every run.
 if ! kubectl -n {{ .Release.Namespace }} get secret {{ $secret }} >/dev/null 2>&1; then
   echo "Creating secret {{ $secret }} ..."
+  APP_NEW_PASSWORD="$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)"
+  if [ "${#APP_NEW_PASSWORD}" -ne 32 ]; then
+    echo "ERROR: could not generate a password for {{ $secret }}"
+    exit 1
+  fi
   kubectl -n {{ .Release.Namespace }} create secret generic {{ $secret }} \
     --from-literal=username={{ $settings.username }} \
-    --from-literal=password="$(tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)"
+    --from-literal=password="$APP_NEW_PASSWORD"
+  unset APP_NEW_PASSWORD
 fi
 {{- else if and .Values.global.externalSecrets.deploy (or .Values.global.externalSecrets.pushSecret .Values.externalSecrets.pushSecret) }}
 echo "Creating PushSecret {{ $secret }} ..."
