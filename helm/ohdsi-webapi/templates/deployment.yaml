@@ -22,10 +22,176 @@ spec:
         internet: "yes"
         public: "yes"
     spec:
+      {{- if .Values.createFenceClientJobEnabled }}
+      serviceAccountName: webapi-secrets
+      {{- end }}
       volumes:
         - name: ohdsi-webapi-reverse-proxy-config
           configMap:
             name: ohdsi-webapi-reverse-proxy-config
+        {{- if .Values.createFenceClientJobEnabled }}
+        - name: fence-config
+          secret:
+            secretName: fence-config
+        - name: fence-client-shared
+          emptyDir:
+            medium: Memory
+        {{- end }}
+      {{- if .Values.createFenceClientJobEnabled }}
+      # Idempotently ensure a working Fence OIDC client before WebAPI starts:
+      # validate existing creds against Fence; valid -> no-op; missing/invalid -> (re)create
+      # and store in the init-owned secret {{ .Values.fenceClientSecretName }} (not rendered by
+      # Helm, so ArgoCD never overwrites it). WebAPI env is resolved after these finish.
+      initContainers:
+        - name: wait-for-fence
+          image: quay.io/curl/curl:latest
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args: ["until [ $(curl -sw '%{http_code}' {{ .Values.fenceUrl }} -o /dev/null) -eq 200 ]; do echo 'Waiting for fence...'; sleep 5; done"]
+        - name: fence-client-read
+          image: bitnami/kubectl:latest
+          command: ["/bin/bash", "-c"]
+          env:
+            - name: SECRET
+              value: {{ .Values.fenceClientSecretName }}
+            - name: LOCK
+              value: {{ .Values.fenceClientSecretName }}-lock
+          args:
+            - |
+              set -euo pipefail
+              # lock so concurrently starting pods (rolling update) never rotate at the same time
+              until kubectl create configmap "$LOCK" --from-literal=holder="$HOSTNAME" >/dev/null 2>&1; do
+                created=$(kubectl get configmap "$LOCK" -o jsonpath='{.metadata.creationTimestamp}' 2>/dev/null || true)
+                if [[ -n "$created" ]] && (( $(date +%s) - $(date -d "$created" +%s) > 300 )); then
+                  echo ">> stale lock from $created, removing"; kubectl delete configmap "$LOCK" --ignore-not-found
+                else
+                  echo ">> waiting for lock $LOCK"; sleep 5
+                fi
+              done
+              if kubectl get secret "$SECRET" >/dev/null 2>&1; then
+                kubectl get secret "$SECRET" -o jsonpath='{.data.client_id}'     | base64 -d > /shared/cur_id
+                kubectl get secret "$SECRET" -o jsonpath='{.data.client_secret}' | base64 -d > /shared/cur_secret
+                echo ">> found secret $SECRET"
+              else
+                echo ">> no secret $SECRET yet"
+              fi
+          volumeMounts:
+            - name: fence-client-shared
+              mountPath: /shared
+        - name: fence-client-ensure
+          image: {{ .Values.global.fence_container_image | default "quay.io/cdis/fence:master" }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/bash", "-c"]
+          env:
+            - name: PGHOST
+              valueFrom:
+                secretKeyRef:
+                  key: host
+                  name: fence-dbcreds
+            - name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  key: username
+                  name: fence-dbcreds
+            - name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: password
+                  name: fence-dbcreds
+            - name: PGDB
+              valueFrom:
+                secretKeyRef:
+                  key: database
+                  name: fence-dbcreds
+            - name: DB
+              value: postgresql://$(PGUSER):$(PGPASSWORD)@$(PGHOST):5432/$(PGDB)
+            - name: TOKEN_URL
+              value: https://{{ .Values.global.hostname }}/user/oauth2/token
+            - name: CLIENT_NAME
+              value: atlas
+            - name: REDIRECT_URL
+              value: https://atlas.{{ .Values.global.hostname }}/WebAPI/user/oauth/callback?client_name=OidcClient
+          args:
+            - |
+              set -uo pipefail
+              # Prints valid | invalid | error:<detail>. Fence authenticates the client before
+              # checking grant type: good creds -> unauthorized_client (atlas has no
+              # client_credentials grant), bad/unknown -> invalid_client.
+              check_creds() {
+                python3 - "$1" "$2" <<'PY'
+              import base64, json, os, sys, urllib.request, urllib.error
+              cid, sec = sys.argv[1], sys.argv[2]
+              req = urllib.request.Request(os.environ["TOKEN_URL"], data=b"grant_type=client_credentials",
+                  headers={"Authorization": "Basic " + base64.b64encode(f"{cid}:{sec}".encode()).decode(),
+                           "Content-Type": "application/x-www-form-urlencoded"})
+              try:
+                  urllib.request.urlopen(req, timeout=30); print("valid")
+              except urllib.error.HTTPError as e:
+                  try: err = json.loads(e.read()).get("error", "")
+                  except Exception: err = ""
+                  print({"unauthorized_client": "valid", "invalid_client": "invalid"}.get(err, f"error:{e.code}:{err}"))
+              except Exception as e:
+                  print(f"error:{e}")
+              PY
+              }
+
+              if [[ -s /shared/cur_id && -s /shared/cur_secret ]]; then
+                result=$(check_creds "$(cat /shared/cur_id)" "$(cat /shared/cur_secret)")
+                echo ">> existing creds: $result"
+                case "$result" in
+                  valid) exit 0 ;;
+                  invalid) ;;
+                  *) echo ">> cannot validate (Fence unreachable?), refusing to rotate"; exit 1 ;;
+                esac
+              fi
+
+              echo ">> (re)creating Fence client '$CLIENT_NAME'"
+              clients=$(fence-create client-list) || { echo ">> client-list failed"; exit 1; }
+              if grep -q "['\"]name['\"]: ['\"]${CLIENT_NAME}['\"]" <<<"$clients"; then
+                fence-create client-delete --client "$CLIENT_NAME"
+              fi
+              out=$(fence-create client-create --client "$CLIENT_NAME" --urls "$REDIRECT_URL" \
+                      --auto-approve --username atlas --allowed-scopes openid user | tail -1)
+              # out looks like ('CLIENT_ID', 'CLIENT_SECRET')
+              if [[ ! $out =~ \(\'(.*)\',\ \'(.*)\'\) ]]; then
+                echo ">> could not parse client-create output"; exit 1
+              fi
+              printf '%s' "${BASH_REMATCH[1]}" > /shared/new_id
+              printf '%s' "${BASH_REMATCH[2]}" > /shared/new_secret
+              result=$(check_creds "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}")
+              echo ">> new creds: $result"
+              [[ "$result" == valid ]]
+          volumeMounts:
+            - name: fence-client-shared
+              mountPath: /shared
+            - name: fence-config
+              readOnly: true
+              mountPath: /var/www/fence/fence-config.yaml
+              subPath: fence-config.yaml
+        - name: fence-client-write
+          image: bitnami/kubectl:latest
+          command: ["/bin/bash", "-c"]
+          env:
+            - name: SECRET
+              value: {{ .Values.fenceClientSecretName }}
+            - name: LOCK
+              value: {{ .Values.fenceClientSecretName }}-lock
+          args:
+            - |
+              set -euo pipefail
+              if [[ -s /shared/new_id ]]; then
+                kubectl create secret generic "$SECRET" \
+                  --from-file=client_id=/shared/new_id --from-file=client_secret=/shared/new_secret \
+                  --dry-run=client -o yaml | kubectl apply -f -
+                echo ">> secret $SECRET updated"
+              else
+                echo ">> creds valid, no change"
+              fi
+              kubectl delete configmap "$LOCK" --ignore-not-found
+          volumeMounts:
+            - name: fence-client-shared
+              mountPath: /shared
+      {{- end }}
       containers:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -54,13 +220,13 @@ spec:
                 secretKeyRef:
                   name: {{ .Values.fenceClientSecretName }}
                   key: client_id
-                  optional: true
+                  optional: {{ not .Values.createFenceClientJobEnabled }}
             - name: security_oid_apiSecret
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.fenceClientSecretName }}
                   key: client_secret
-                  optional: true
+                  optional: {{ not .Values.createFenceClientJobEnabled }}
             - name: PGHOST
               valueFrom:
                 secretKeyRef:
