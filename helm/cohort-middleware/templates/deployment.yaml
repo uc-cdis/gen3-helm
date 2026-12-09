@@ -75,12 +75,12 @@ spec:
             - name: ATLAS_DB_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.atlasDbCredsSecret }}
+                  name: {{ .Values.atlasDbUserSecret | default .Values.atlasDbCredsSecret }}
                   key: username
             - name: ATLAS_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.atlasDbCredsSecret }}
+                  name: {{ .Values.atlasDbUserSecret | default .Values.atlasDbCredsSecret }}
                   key: password
             {{- end }}
           volumeMounts:

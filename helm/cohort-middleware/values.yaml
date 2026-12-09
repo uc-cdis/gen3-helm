@@ -230,6 +230,9 @@ affinity:
 # non-secret config is rendered to a ConfigMap; the cohort-middleware-g3auto secret is not used.
 # Requires an image with env var config support (uc-cdis/cohort-middleware#146).
 atlasDbCredsSecret: ""
+# -- (string) Optional secret with keys username, password (e.g. "ohdsi-webapi-app-dbcreds", a
+# read-only role). Overrides the username/password from atlasDbCredsSecret; host/port/db still come from it.
+atlasDbUserSecret: ""
 
 config:
   arboristEndpoint: "http://arborist-service"
