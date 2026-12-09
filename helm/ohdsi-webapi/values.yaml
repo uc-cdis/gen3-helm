@@ -88,5 +88,8 @@ postgresql:
 # -- (bool) Whether to automatically create a OIDC a client in Fence.
 createFenceClientJobEnabled: true
 
+# -- (string) Secret the client job owns for the Fence OIDC client creds (keys: client_id, client_secret). Not rendered by Helm.
+fenceClientSecretName: ohdsi-webapi-fence-client
+
 arboristUrl: http://arborist-service
 fenceUrl: http://fence-service

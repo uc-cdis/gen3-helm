@@ -49,6 +49,18 @@ spec:
             - secretRef:
                 name: ohdsi-webapi-config
           env:
+            - name: security_oid_clientId
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.fenceClientSecretName }}
+                  key: client_id
+                  optional: true
+            - name: security_oid_apiSecret
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.fenceClientSecretName }}
+                  key: client_secret
+                  optional: true
             - name: PGHOST
               valueFrom:
                 secretKeyRef:
