@@ -464,8 +464,8 @@ elasticsearch:
 mutatingWebhook:
   # -- (bool) Whether to deploy the mutating webhook service.
   enabled: false
-  # -- (string) image
-  image: quay.io/cdis/node-affinity-daemonset:master
+  # -- (string) image. Must be a tag that handles Pods (feat_pods); the master tag is DaemonSet-only and strips containers from Pods.
+  image: quay.io/cdis/node-affinity-daemonset:feat_pods
 
 # (optional) NeuVector Kubernetes Security Policy templates to protect Gen3
 #   NeuVector must be installed separately.
