@@ -126,6 +126,10 @@ global:
   createSlackWebhookSecret: false
   # -- (string) slack webhook for notifications
   slackWebhook: ""
+  # -- (bool) Will create the gen3-dpop Kubernetes Secret for the DPoP shared secret. Synced from Secrets Manager ("<global.environment>-gen3-dpop") when externalSecrets.deploy is true; otherwise created from dpopSharedSecret.
+  createDpopSecret: false
+  # -- (string) DPoP shared secret for fence and DPoP-aware services. Required when createDpopSecret is true and externalSecrets.deploy is false.
+  dpopSharedSecret: ""
   metricsEnabled: true
   # -- (map) External Secrets settings.
   externalSecrets:
@@ -149,6 +153,8 @@ global:
     topologyKey: "topology.kubernetes.io/zone"
     # -- (int) The maxSkew to use for topology spread constraints. Defaults to 1.
     maxSkew: 1
+  # -- (string) argo server host URL:PORT. Endpoint for the the Argo Workflows service.
+  argoHost: http://argo-argo-workflows-server.argo.svc.cluster.local:2746
 
 # Dependancy Charts
 
@@ -186,9 +192,6 @@ aws-es-proxy:
 
 datareplicate:
   # -- (bool) Whether to deploy the datareplicate subchart.
-  enabled: false
-
-embedding-management-service:
   enabled: false
 
 etl:
@@ -253,6 +256,11 @@ gen3-analysis:
 data-upload-cron:
   enabled: false
 
+# -- (map) Configurations for heal-cronjobs chart.
+heal-cronjobs:
+  # -- (bool) Whether to deploy the heal-cronjobs subchart.
+  enabled: false
+
 # -- (map) Configurations for gen3-embeddings chart.
 gen3-embeddings:
   enabled: false
@@ -306,7 +314,7 @@ hatchery:
         cpu-limit: "2"
         memory-limit: 3Gi
         name: "(Tutorials) Example Analysis Jupyter Lab Notebooks"
-        image: quay.io/cdis/jupyter-superslim:2.1.0
+        image: quay.io/cdis/jupyter-superslim:master
         env:
           FRAME_ANCESTORS: https://{{ .Values.global.hostname }}
         args:
@@ -432,7 +440,7 @@ postgresql:
   image:
     registry: quay.io
     repository: "cdis/docker-bitnami-pgvector"
-    tag: 16
+    tag: "master"
   primary:
     persistence:
       # -- (bool) Option to persist the dbs data.
@@ -457,7 +465,7 @@ mutatingWebhook:
   # -- (bool) Whether to deploy the mutating webhook service.
   enabled: false
   # -- (string) image
-  image: quay.io/cdis/node-affinity-daemonset:feat_pods
+  image: quay.io/cdis/node-affinity-daemonset:master
 
 # (optional) NeuVector Kubernetes Security Policy templates to protect Gen3
 #   NeuVector must be installed separately.

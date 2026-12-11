@@ -36,7 +36,6 @@ Published versions of this chart are listed in the
 | file://../data-upload-cron | data-upload-cron |
 | file://../datareplicate | datareplicate |
 | file://../dicom-server | dicom-server |
-| file://../embedding-management-service | embedding-management-service |
 | file://../etl | etl |
 | file://../fence | fence |
 | file://../frontend-framework | frontend-framework |
@@ -48,6 +47,7 @@ Published versions of this chart are listed in the
 | file://../gen3-workflow | gen3-workflow |
 | file://../guppy | guppy |
 | file://../hatchery | hatchery |
+| file://../heal-cronjobs | heal-cronjobs |
 | file://../indexd | indexd |
 | file://../jeg | jeg |
 | file://../manifestservice | manifestservice |
@@ -112,7 +112,6 @@ Published versions of this chart are listed in the
 | elasticsearch.replicas | int | `1` |  |
 | elasticsearch.resources.requests.cpu | string | `"500m"` |  |
 | elasticsearch.singleNode | bool | `true` |  |
-| embedding-management-service.enabled | bool | `false` |  |
 | etl.enabled | bool | `true` | Whether to deploy the etl subchart. |
 | fence.enabled | bool | `true` | Whether to deploy the fence subchart. |
 | fence.usersync | map | `{"addDbgap":false,"onlyDbgap":false,"schedule":"*/30 * * * *","slack_send_dbgap":false,"slack_webhook":"None","syncFromDbgap":false,"userYamlS3Path":"s3://cdis-gen3-users/helm-test/user.yaml","usersync":false}` | Configuration options for usersync cronjob. |
@@ -136,6 +135,7 @@ Published versions of this chart are listed in the
 | gen3-user-data-library.enabled | bool | `false` | Whether to deploy the gen3-user-data-library subchart. |
 | gen3-workflow | map | `{"enabled":false}` | Configurations for gen3-workflow chart. |
 | gen3-workflow.enabled | bool | `false` | Whether to deploy the gen3-workflow subchart. |
+| global.argoHost | string | `"http://argo-argo-workflows-server.argo.svc.cluster.local:2746"` | argo server host URL:PORT. Endpoint for the the Argo Workflows service. |
 | global.aws | map | `{"awsAccessKeyId":null,"awsSecretAccessKey":null,"enabled":false,"externalSecrets":{"enabled":false,"externalSecretAwsCreds":null,"pushSecret":false},"region":"us-east-1","secretStoreServiceAccount":{"enabled":false,"name":"secret-store-sa","roleArn":null},"useLocalSecret":{"enabled":false,"localSecretName":null}}` | AWS configuration |
 | global.aws.awsAccessKeyId | string | `nil` | Credentials for AWS stuff. |
 | global.aws.awsSecretAccessKey | string | `nil` | Credentials for AWS stuff. |
@@ -152,6 +152,7 @@ Published versions of this chart are listed in the
 | global.aws.useLocalSecret.enabled | bool | `false` | Set to true if you would like to use a secret that is already running on your cluster. |
 | global.aws.useLocalSecret.localSecretName | string | `nil` | Name of the local secret. |
 | global.clusterName | string | `"default"` | Kubernetes cluster name. |
+| global.createDpopSecret | bool | `false` | Will create the gen3-dpop Kubernetes Secret for the DPoP shared secret. Synced from Secrets Manager ("<global.environment>-gen3-dpop") when externalSecrets.deploy is true; otherwise created from dpopSharedSecret. |
 | global.createSlackWebhookSecret | bool | `false` | Will create a Kubernetes Secret for the slack webhook. |
 | global.crossplane | map | `{"accountId":123456789012,"enabled":false,"oidcProviderUrl":"oidc.eks.us-east-1.amazonaws.com/id/12345678901234567890","providerConfigName":"provider-aws","s3":{"kmsKeyId":null,"versioningEnabled":false}}` | Kubernetes configuration |
 | global.crossplane.accountId | string | `123456789012` | The account ID of the AWS account. |
@@ -164,6 +165,7 @@ Published versions of this chart are listed in the
 | global.dev | bool | `true` | Deploys postgres/elasticsearch for dev |
 | global.dictionaryUrl | string | `"https://s3.amazonaws.com/dictionary-artifacts/datadictionary/develop/schema.json"` | URL of the data dictionary. |
 | global.dispatcherJobNum | int | `"10"` | Number of dispatcher jobs. |
+| global.dpopSharedSecret | string | `""` | DPoP shared secret for fence and DPoP-aware services. Required when createDpopSecret is true and externalSecrets.deploy is false. |
 | global.environment | string | `"default"` | Environment name. This should be the same as vpcname if you're doing an AWS deployment. Currently this is being used to share ALB's if you have multiple namespaces in same cluster. |
 | global.externalSecrets | map | `{"apiVersion":"external-secrets.io/v1","clusterSecretStoreRef":"","createLocalK8sSecret":false,"createSlackWebhookSecret":false,"deploy":false,"slackWebhookSecretName":""}` | External Secrets settings. |
 | global.externalSecrets.apiVersion | string | `"external-secrets.io/v1"` | API version to use for External Secrets resources. Defaults to v1beta1 when unset. |
@@ -213,7 +215,7 @@ Published versions of this chart are listed in the
 | hatchery.hatchery.containers[0].env.FRAME_ANCESTORS | string | `"https://{{ .Values.global.hostname }}"` |  |
 | hatchery.hatchery.containers[0].fs-gid | int | `100` |  |
 | hatchery.hatchery.containers[0].gen3-volume-location | string | `"/home/jovyan/.gen3"` |  |
-| hatchery.hatchery.containers[0].image | string | `"quay.io/cdis/jupyter-superslim:2.1.0"` |  |
+| hatchery.hatchery.containers[0].image | string | `"quay.io/cdis/jupyter-superslim:master"` |  |
 | hatchery.hatchery.containers[0].lifecycle-post-start[0] | string | `"/bin/sh"` |  |
 | hatchery.hatchery.containers[0].lifecycle-post-start[1] | string | `"-c"` |  |
 | hatchery.hatchery.containers[0].lifecycle-post-start[2] | string | `"export IAM=`whoami`; rm -rf /home/$IAM/pd/dockerHome; rm -rf /home/$IAM/pd/lost+found; ln -s /data /home/$IAM/pd/; true"` |  |
@@ -241,6 +243,8 @@ Published versions of this chart are listed in the
 | hatchery.hatchery.sidecarContainer.lifecycle-pre-stop[4] | string | `"/bin/sh"` |  |
 | hatchery.hatchery.sidecarContainer.lifecycle-pre-stop[5] | string | `"root"` |  |
 | hatchery.hatchery.sidecarContainer.memory-limit | string | `"256Mi"` | The maximum amount of memory the sidecar container can use |
+| heal-cronjobs | map | `{"enabled":false}` | Configurations for heal-cronjobs chart. |
+| heal-cronjobs.enabled | bool | `false` | Whether to deploy the heal-cronjobs subchart. |
 | indexd.defaultPrefix | string | `"PREFIX/"` | the default prefix for indexd records |
 | indexd.enabled | bool | `true` | Whether to deploy the indexd subchart. |
 | jeg | map | `{"enabled":false}` | Jupyter Enterprise Gateway for vectis workspaces. |
@@ -248,7 +252,7 @@ Published versions of this chart are listed in the
 | manifestservice.enabled | bool | `true` | Whether to deploy the manifest service subchart. |
 | metadata.enabled | bool | `true` | Whether to deploy the metadata subchart. |
 | mutatingWebhook.enabled | bool | `false` | Whether to deploy the mutating webhook service. |
-| mutatingWebhook.image | string | `"quay.io/cdis/node-affinity-daemonset:feat_pods"` | image |
+| mutatingWebhook.image | string | `"quay.io/cdis/node-affinity-daemonset:master"` | image |
 | neuvector.DB_HOST | string | `"development-gen3-postgresql"` |  |
 | neuvector.ES_HOST | string | `"gen3-elasticsearch-master"` |  |
 | neuvector.enabled | bool | `false` |  |
@@ -264,7 +268,7 @@ Published versions of this chart are listed in the
 | peregrine.enabled | bool | `true` | Whether to deploy the peregrine subchart. |
 | pidgin.enabled | bool | `false` | Whether to deploy the pidgin subchart. |
 | portal.enabled | bool | `true` | Whether to deploy the portal subchart. |
-| postgresql | map | `{"image":{"registry":"quay.io","repository":"cdis/docker-bitnami-pgvector","tag":16},"primary":{"persistence":{"enabled":false}}}` | To configure postgresql subchart Disable persistence by default so we can spin up and down ephemeral environments |
+| postgresql | map | `{"image":{"registry":"quay.io","repository":"cdis/docker-bitnami-pgvector","tag":"master"},"primary":{"persistence":{"enabled":false}}}` | To configure postgresql subchart Disable persistence by default so we can spin up and down ephemeral environments |
 | postgresql.primary.persistence.enabled | bool | `false` | Option to persist the dbs data. |
 | requestor.enabled | bool | `false` | Whether to deploy the requestor subchart. |
 | revproxy.enabled | bool | `true` | Whether to deploy the revproxy subchart. |

@@ -14,6 +14,7 @@ spec:
     metadata:
       labels:
         app: workspace-proxy
+        public: "yes"
     spec:
       serviceAccountName: workspace-proxy
       automountServiceAccountToken: true
@@ -31,6 +32,14 @@ spec:
               value: "{{ .Values.workspaceNamespace }}"
             - name: JEG_KERNEL_SPEC_POLICY
               value: {{ .Values.jegKernelSpecPolicy | quote }}
+            {{- if .Values.disabledExtensions }}
+            - name: DISABLED_EXTENSIONS
+              value: {{ join "," .Values.disabledExtensions | quote }}
+            {{- end }}
+            {{- if .Values.blockedPathPrefixes }}
+            - name: BLOCKED_PATH_PREFIXES
+              value: {{ join "," .Values.blockedPathPrefixes | quote }}
+            {{- end }}
           ports:
             - name: http
               containerPort: 8080

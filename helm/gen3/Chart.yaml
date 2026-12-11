@@ -55,10 +55,6 @@ dependencies:
     version: "*"
     repository: "file://../data-upload-cron"
     condition: data-upload-cron.enabled
-  - name: embedding-management-service
-    version: "*"
-    repository: file://../embedding-management-service
-    condition: embedding-management-service.enabled
   - name: etl
     version: "*"
     repository: file://../etl
@@ -95,6 +91,10 @@ dependencies:
     version: "*"
     repository: "file://../hatchery"
     condition: hatchery.enabled
+  - name: heal-cronjobs
+    version: "*"
+    repository: "file://../heal-cronjobs"
+    condition: heal-cronjobs.enabled
   - name: indexd
     version: "*"
     repository: "file://../indexd"

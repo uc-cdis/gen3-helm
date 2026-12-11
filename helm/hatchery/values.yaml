@@ -116,7 +116,7 @@ externalSecrets:
 fence:
   image:
     repository: quay.io/cdis/fence
-    tag: master
+    tag: "master"
 
 # -- (bool) Whether Metrics are enabled.
 metricsEnabled:
@@ -131,7 +131,7 @@ image:
   # -- (string) Docker pull policy.
   pullPolicy: IfNotPresent
   # -- (string) Overrides the image tag whose default is the chart appVersion.
-  tag: ""
+  tag: "master"
 
 # -- (list) Docker image pull secrets.
 imagePullSecrets: []
@@ -243,7 +243,7 @@ hatchery:
       cpu-limit: "2"
       memory-limit: 3Gi
       name: "(Tutorials) Example Analysis Jupyter Lab Notebooks"
-      image: quay.io/cdis/jupyter-superslim:2.1.0
+      image: quay.io/cdis/jupyter-superslim:master
       env:
         FRAME_ANCESTORS: https://{{ .Values.global.hostname }}
       args:

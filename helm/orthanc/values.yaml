@@ -80,7 +80,7 @@ image:
   # -- (string) Docker pull policy.
   pullPolicy: Always
   # -- (string) Overrides the image tag whose default is the chart appVersion.
-  tag: "orthancteam-master-gen3-24.3.5"
+  tag: "master"
 
 # -- (list) Volumes to mount to the pod.
 volumeMounts:
