@@ -1,4 +1,4 @@
-{{- if .Values.global.aws.enabled }}
+{{- if and .Values.global.aws.enabled .Values.ingress.aws.mtls.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -11,9 +11,7 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS":443}]'
     alb.ingress.kubernetes.io/actions.ssl-redirect: '{"Type": "redirect", "RedirectConfig": { "Protocol": "HTTPS", "Port": "443", "StatusCode": "HTTP_301"}}'
     alb.ingress.kubernetes.io/ssl-policy: {{ .Values.ingress.aws.sslPolicy }}
-    {{- if .Values.ingress.mtls.enabled }}
     alb.ingress.kubernetes.io/mutual-authentication: '[{"port": 443, "mode": "passthrough"}]'
-    {{- end}}
     {{- if .Values.global.aws.wafv2.enabled }}
     alb.ingress.kubernetes.io/wafv2-acl-arn: {{ .Values.global.aws.wafv2.wafAclArn }}
     {{- end }}

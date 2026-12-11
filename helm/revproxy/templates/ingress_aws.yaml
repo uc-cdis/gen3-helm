@@ -1,4 +1,4 @@
-{{- if .Values.global.aws.enabled }}
+{{- if and .Values.global.aws.enabled (not .Values.ingress.aws.mtls.enabled) }}
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
