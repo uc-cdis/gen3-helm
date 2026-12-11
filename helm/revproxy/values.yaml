@@ -192,7 +192,7 @@ ingress:
     group: ""
     sslPolicy: "ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04"
     mtls:
-      # -- (bool) Render revproxy-alb-mtls (passthrough mTLS) instead of revproxy-alb.
+      # -- (bool) Add passthrough mutual-authentication to revproxy-alb. Set ingress.aws.group to a dedicated ALB group when enabling.
       enabled: false
   # -- (bool) Whether to create the ingress
   enabled: false

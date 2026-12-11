@@ -76,7 +76,7 @@ Published versions of this chart are listed in the
 | imagePullSecrets | list | `[]` | Docker image pull secrets. |
 | ingress | map | `{"annotations":{},"aws":{"group":"","mtls":{"enabled":false},"sslPolicy":"ELBSecurityPolicy-TLS13-1-2-Res-FIPS-2023-04"},"className":"","enabled":false,"hosts":[{"host":"chart-example.local","paths":[{"path":"/","pathType":"Prefix"}]}],"tls":[]}` | Configuration for revproxy ingress. |
 | ingress.annotations | map | `{}` | Annotations to add to the ingress. |
-| ingress.aws.mtls.enabled | bool | `false` | Render revproxy-alb-mtls (passthrough mTLS) instead of revproxy-alb. |
+| ingress.aws.mtls.enabled | bool | `false` | Add passthrough mutual-authentication to revproxy-alb. Set ingress.aws.group to a dedicated ALB group when enabling. |
 | ingress.className | string | `""` | The ingress class name. |
 | ingress.enabled | bool | `false` | Whether to create the ingress |
 | ingress.hosts | list | `[{"host":"chart-example.local","paths":[{"path":"/","pathType":"Prefix"}]}]` | Where to route the traffic. |
