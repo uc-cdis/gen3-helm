@@ -41,10 +41,10 @@ spec:
             matchLabels:
               kubernetes.io/metadata.name: {{ .Values.workspaceNamespace }}
       ports:
+        {{- range .Values.networkPolicy.workspacePorts }}
         - protocol: TCP
-          port: 80
-        - protocol: TCP
-          port: 8888
+          port: {{ . }}
+        {{- end }}
     # Arborist: workspace-proxy calls arborist /auth/proxy to authenticate &
     # authorize every request.
     - to:
