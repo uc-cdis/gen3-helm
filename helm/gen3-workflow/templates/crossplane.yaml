@@ -186,6 +186,24 @@ spec:
             ],
             "Resource": "arn:aws:events:*:{{ .Values.global.crossplane.accountId }}:rule/*"
           }
+          {{- if and
+            .Values.GEN3_WORKFLOW_CONFIG.IMAGE_UPLOAD_MANAGER_ROLE_ARN
+            (and
+              .Values.GEN3_WORKFLOW_CONFIG.IMAGE_UPLOAD_UPLOADER_ROLE_ARN
+              .Values.GEN3_WORKFLOW_CONFIG.IMAGE_UPLOAD_APPROVED_READER_ROLE_ARN
+            )
+          }}
+          ,
+          {
+            "Effect": "Allow",
+            "Action": "sts:AssumeRole",
+            "Resource": [
+              "{{ .Values.GEN3_WORKFLOW_CONFIG.IMAGE_UPLOAD_MANAGER_ROLE_ARN }}",
+              "{{ .Values.GEN3_WORKFLOW_CONFIG.IMAGE_UPLOAD_UPLOADER_ROLE_ARN }}",
+              "{{ .Values.GEN3_WORKFLOW_CONFIG.IMAGE_UPLOAD_APPROVED_READER_ROLE_ARN }}"
+            ]
+          }
+          {{- end }}
         ]
       }
 ---
