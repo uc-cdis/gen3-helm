@@ -36,7 +36,6 @@ Published versions of this chart are listed in the
 | file://../data-upload-cron | data-upload-cron |
 | file://../datareplicate | datareplicate |
 | file://../dicom-server | dicom-server |
-| file://../embedding-management-service | embedding-management-service |
 | file://../etl | etl |
 | file://../fence | fence |
 | file://../frontend-framework | frontend-framework |
@@ -113,7 +112,6 @@ Published versions of this chart are listed in the
 | elasticsearch.replicas | int | `1` |  |
 | elasticsearch.resources.requests.cpu | string | `"500m"` |  |
 | elasticsearch.singleNode | bool | `true` |  |
-| embedding-management-service.enabled | bool | `false` |  |
 | etl.enabled | bool | `true` | Whether to deploy the etl subchart. |
 | fence.enabled | bool | `true` | Whether to deploy the fence subchart. |
 | fence.usersync | map | `{"addDbgap":false,"onlyDbgap":false,"schedule":"*/30 * * * *","slack_send_dbgap":false,"slack_webhook":"None","syncFromDbgap":false,"userYamlS3Path":"s3://cdis-gen3-users/helm-test/user.yaml","usersync":false}` | Configuration options for usersync cronjob. |
@@ -216,7 +214,7 @@ Published versions of this chart are listed in the
 | hatchery.hatchery.containers[0].env.FRAME_ANCESTORS | string | `"https://{{ .Values.global.hostname }}"` |  |
 | hatchery.hatchery.containers[0].fs-gid | int | `100` |  |
 | hatchery.hatchery.containers[0].gen3-volume-location | string | `"/home/jovyan/.gen3"` |  |
-| hatchery.hatchery.containers[0].image | string | `"quay.io/cdis/jupyter-superslim:2.1.0"` |  |
+| hatchery.hatchery.containers[0].image | string | `"quay.io/cdis/jupyter-superslim:master"` |  |
 | hatchery.hatchery.containers[0].lifecycle-post-start[0] | string | `"/bin/sh"` |  |
 | hatchery.hatchery.containers[0].lifecycle-post-start[1] | string | `"-c"` |  |
 | hatchery.hatchery.containers[0].lifecycle-post-start[2] | string | `"export IAM=`whoami`; rm -rf /home/$IAM/pd/dockerHome; rm -rf /home/$IAM/pd/lost+found; ln -s /data /home/$IAM/pd/; true"` |  |
@@ -253,7 +251,7 @@ Published versions of this chart are listed in the
 | manifestservice.enabled | bool | `true` | Whether to deploy the manifest service subchart. |
 | metadata.enabled | bool | `true` | Whether to deploy the metadata subchart. |
 | mutatingWebhook.enabled | bool | `false` | Whether to deploy the mutating webhook service. |
-| mutatingWebhook.image | string | `"quay.io/cdis/node-affinity-daemonset:feat_pods"` | image |
+| mutatingWebhook.image | string | `"quay.io/cdis/node-affinity-daemonset:master"` | image |
 | neuvector.DB_HOST | string | `"development-gen3-postgresql"` |  |
 | neuvector.ES_HOST | string | `"gen3-elasticsearch-master"` |  |
 | neuvector.enabled | bool | `false` |  |
@@ -269,7 +267,7 @@ Published versions of this chart are listed in the
 | peregrine.enabled | bool | `true` | Whether to deploy the peregrine subchart. |
 | pidgin.enabled | bool | `false` | Whether to deploy the pidgin subchart. |
 | portal.enabled | bool | `true` | Whether to deploy the portal subchart. |
-| postgresql | map | `{"image":{"registry":"quay.io","repository":"cdis/docker-bitnami-pgvector","tag":16},"primary":{"persistence":{"enabled":false}}}` | To configure postgresql subchart Disable persistence by default so we can spin up and down ephemeral environments |
+| postgresql | map | `{"image":{"registry":"quay.io","repository":"cdis/docker-bitnami-pgvector","tag":"master"},"primary":{"persistence":{"enabled":false}}}` | To configure postgresql subchart Disable persistence by default so we can spin up and down ephemeral environments |
 | postgresql.primary.persistence.enabled | bool | `false` | Option to persist the dbs data. |
 | requestor.enabled | bool | `false` | Whether to deploy the requestor subchart. |
 | revproxy.enabled | bool | `true` | Whether to deploy the revproxy subchart. |

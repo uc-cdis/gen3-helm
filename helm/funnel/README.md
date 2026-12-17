@@ -192,9 +192,9 @@ Published versions of this chart are listed in the
 | image.tag | string | `"main-gen3"` |  |
 | labels.app | string | `"funnel"` |  |
 | metricsEnabled | bool | `false` |  |
-| netPolicy | map | `{"egressApps":["gen3-workflow"],"ingressApps":["gen3-workflow"]}` | Configuration for network policies created by this chart. Only relevant if "global.netPolicy.enabled" is set to true |
-| netPolicy.egressApps | array | `["gen3-workflow"]` | List of apps that this app requires egress to |
-| netPolicy.ingressApps | array | `["gen3-workflow"]` | List of app labels that require ingress to this service |
+| netPolicy | map | `{"egressApps":["gen3-workflow","revproxy"],"ingressApps":["gen3-workflow","revproxy"]}` | Configuration for network policies created by this chart. Only relevant if "global.netPolicy.enabled" is set to true |
+| netPolicy.egressApps | array | `["gen3-workflow","revproxy"]` | List of apps that this app requires egress to |
+| netPolicy.ingressApps | array | `["gen3-workflow","revproxy"]` | List of app labels that require ingress to this service |
 | oidc_job_enabled | bool | `true` | Whether to create a job to generate the OIDC client for Funnel. |
 | partOf | string | `"Workflow_Execution"` | Label to help organize pods and their use. Any value is valid, but use "_" or "-" to divide words. |
 | postgres | map | `{"database":null,"dbCreate":null,"dbRestore":false,"host":null,"password":null,"port":"5432","separate":false,"username":null}` | Postgres database configuration. If db does not exist in postgres cluster and dbCreate is set ot true then these databases will be created for you |

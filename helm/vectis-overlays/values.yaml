@@ -17,7 +17,7 @@ guppyCompat:
     annotations: {}
   image:
     repository: quay.io/cdis/gen3-vectis
-    tag: guppy-compat-v1
+    tag: "guppy-compat-v1"
     pullPolicy: Always
   resources:
     requests:
@@ -38,7 +38,7 @@ siemService:
     annotations: {}
   image:
     repository: quay.io/cdis/gen3-vectis
-    tag: siem-service-v1
+    tag: "siem-service-v1"
     pullPolicy: Always
   resources:
     requests:
@@ -65,7 +65,7 @@ searchAuthProxy:
     annotations: {}
   image:
     repository: quay.io/cdis/gen3-vectis
-    tag: search-auth-proxy-v1
+    tag: "search-auth-proxy-v1"
     pullPolicy: Always
   resources:
     requests:

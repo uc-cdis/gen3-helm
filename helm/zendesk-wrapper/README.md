@@ -49,7 +49,7 @@ Published versions of this chart are listed in the
 | global.topologySpread.topologyKey | string | `"topology.kubernetes.io/zone"` |  |
 | image.pullPolicy | string | `"Always"` |  |
 | image.repository | string | `"quay.io/cdis/zendesk-wrapper-service"` |  |
-| image.tag | string | `""` |  |
+| image.tag | string | `"master"` |  |
 | metricsEnabled | string | `nil` |  |
 | netPolicy.egressApps[0] | string | `"zendesk-wrapper"` |  |
 | netPolicy.ingressApps[0] | string | `"zendesk-wrapper"` |  |

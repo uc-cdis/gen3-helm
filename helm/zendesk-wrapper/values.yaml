@@ -56,7 +56,7 @@ affinity:
 image:
   repository: quay.io/cdis/zendesk-wrapper-service
   pullPolicy: Always
-  tag: ""
+  tag: "master"
 
 resources:
   limits:

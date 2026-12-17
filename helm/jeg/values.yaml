@@ -9,7 +9,7 @@ replicaCount: 1
 
 image:
   repository: quay.io/cdis/gen3-vectis
-  tag: qa-jeg
+  tag: "main"
   pullPolicy: Always
 
 env:

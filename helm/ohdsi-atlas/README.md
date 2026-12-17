@@ -16,7 +16,7 @@ Published versions of this chart are listed in the
 | global.webapiHost | string | `""` | URL for the WebAPI, e.g. "https://atlas.mywebapi.com" |
 | image.pullPolicy | string | `"Always"` |  |
 | image.repository | string | `"quay.io/cdis/ohdsi-atlas"` |  |
-| image.tag | string | `"2.15.0-DEV"` |  |
+| image.tag | string | `"master"` |  |
 | replicaCount | int | `1` |  |
 | service.port | int | `80` |  |
 | service.targetPort | int | `8080` |  |

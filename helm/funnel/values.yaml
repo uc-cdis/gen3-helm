@@ -110,9 +110,11 @@ netPolicy:
   # -- (array) List of app labels that require ingress to this service
   ingressApps:
     - gen3-workflow
+    - revproxy
   # -- (array) List of apps that this app requires egress to
   egressApps:
     - gen3-workflow
+    - revproxy
 
 # Kubernetes-specific settings
 replicaCount: 1
@@ -130,7 +132,7 @@ oidc_job_enabled: true
 image:
   # -- (string) The Docker image repository for the Funnel service.
   repository: quay.io/cdis/funnel
-  tag: main-gen3
+  tag: "main-gen3"
 
   # -- (string) When to pull the image. This value should be "Always" to ensure the latest image is used.
   pullPolicy: Always

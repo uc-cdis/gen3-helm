@@ -13,7 +13,7 @@ image:
   # -- (string) Docker repository.
   repository: quay.io/cdis/awshelper
   # -- (string) Docker image tag.
-  tag: master
+  tag: "master"
   # -- (string) Docker pull policy.
   pullPolicy: Always
 

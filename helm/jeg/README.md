@@ -32,7 +32,7 @@ Published versions of this chart are listed in the
 | env.EG_SHARED_NAMESPACE | string | `"False"` |  |
 | image.pullPolicy | string | `"Always"` |  |
 | image.repository | string | `"quay.io/cdis/gen3-vectis"` |  |
-| image.tag | string | `"qa-jeg"` |  |
+| image.tag | string | `"main"` |  |
 | replicaCount | int | `1` |  |
 | resources.limits.cpu | string | `"500m"` |  |
 | resources.limits.memory | string | `"512Mi"` |  |
