@@ -28,6 +28,9 @@ Published versions of this chart are listed in the
 | kubernetesApiServerCIDRs | list | `[]` |  |
 | listenAddr | string | `":8080"` |  |
 | networkPolicy.enabled | bool | `true` |  |
+| networkPolicy.workspacePorts[0] | int | `80` |  |
+| networkPolicy.workspacePorts[1] | int | `8888` |  |
+| networkPolicy.workspacePorts[2] | int | `8787` |  |
 | replicaCount | int | `2` |  |
 | resources.limits.cpu | string | `"500m"` |  |
 | resources.limits.memory | string | `"256Mi"` |  |

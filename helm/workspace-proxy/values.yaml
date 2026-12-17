@@ -64,6 +64,13 @@ resources:
 # NetworkPolicy: restrict ingress to revproxy only.
 networkPolicy:
   enabled: true
+  # TCP ports workspace-proxy may reach in the workspace namespace: the workspace Service
+  # port (80) and the port each workspace container listens on (hatchery "target-port"):
+  # 8888 for JupyterLab, 8787 for RStudio. Add the port of any other workspace type here.
+  workspacePorts:
+    - 80
+    - 8888
+    - 8787
 
 # Egress destinations for the in-cluster Kubernetes API service
 # (kubernetes.default.svc -> service ClusterIP). Must be set per environment.
