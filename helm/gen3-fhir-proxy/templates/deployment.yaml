@@ -43,6 +43,8 @@ spec:
       affinity:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      # The 5 s preStop sleep plus uvicorn's 25 s graceful shutdown (dockerrun.bash), plus margin.
+      terminationGracePeriodSeconds: 35
 
       {{- if or .Values.volumes .Values.extraVolumes .Values.externalSecrets.fhirCreds }}
       volumes:
@@ -78,6 +80,11 @@ spec:
             httpGet:
               path: /_status
               port: http
+          lifecycle:
+            preStop:
+              # Keep serving while the pod is removed from the Service's endpoints.
+              exec:
+                command: ["sleep", "5"]
 
           {{- if or .Values.volumeMounts .Values.extraVolumeMounts .Values.externalSecrets.fhirCreds }}
           volumeMounts:
