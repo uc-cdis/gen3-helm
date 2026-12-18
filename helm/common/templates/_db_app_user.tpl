@@ -17,6 +17,8 @@
 {{- $appUser := dig "appUser" dict (.Values.postgres | default dict) -}}
 {{- $owner := dig "username" "" (.Values.postgres | default dict) | default (printf "%s_%s" .Chart.Name .Release.Name) -}}
 enabled: {{ dig "enabled" false $appUser }}
+generateSecret: {{ dig "generateSecret" false $appUser }}
+readOnly: {{ dig "readOnly" false $appUser }}
 username: {{ dig "username" "" $appUser | default (printf "%s_app" $owner) | quote }}
 secretName: {{ printf "%s-app-dbcreds" .Chart.Name | quote }}
 {{- end }}
@@ -51,7 +53,7 @@ secretName: {{ printf "%s-app-dbcreds" .Chart.Name | quote }}
 */}}
 {{- define "common.db-app-secret" -}}
 {{- $settings := include "common.db_app_user.settings" . | fromYaml -}}
-{{- if and $settings.enabled (or (not .Values.global.externalSecrets.deploy) .Values.global.externalSecrets.createLocalK8sSecret) }}
+{{- if and $settings.enabled (not $settings.generateSecret) (or (not .Values.global.externalSecrets.deploy) .Values.global.externalSecrets.createLocalK8sSecret) }}
 apiVersion: v1
 kind: Secret
 metadata:
@@ -67,7 +69,7 @@ data:
 */}}
 {{- define "common.externalSecret.appDb" -}}
 {{- $settings := include "common.db_app_user.settings" . | fromYaml -}}
-{{- if and $settings.enabled .Values.global.externalSecrets.deploy (not .Values.global.externalSecrets.createLocalK8sSecret) }}
+{{- if and $settings.enabled (not $settings.generateSecret) .Values.global.externalSecrets.deploy (not .Values.global.externalSecrets.createLocalK8sSecret) }}
 apiVersion: {{ include "common.externalSecrets.apiVersion" . }}
 kind: ExternalSecret
 metadata:
@@ -94,7 +96,7 @@ spec:
 */}}
 {{- define "common.secret.appDb.bootstrap" -}}
 {{- $settings := include "common.db_app_user.settings" . | fromYaml -}}
-{{- if and $settings.enabled .Values.global.externalSecrets.deploy (or .Values.global.externalSecrets.pushSecret .Values.externalSecrets.pushSecret) }}
+{{- if and $settings.enabled (not $settings.generateSecret) .Values.global.externalSecrets.deploy (or .Values.global.externalSecrets.pushSecret .Values.externalSecrets.pushSecret) }}
 apiVersion: v1
 kind: Secret
 metadata:
@@ -145,7 +147,22 @@ spec:
 {{- define "common.db_app_user.setup" -}}
 {{- $settings := include "common.db_app_user.settings" . | fromYaml -}}
 {{- $secret := $settings.secretName -}}
-{{- if and .Values.global.externalSecrets.deploy (or .Values.global.externalSecrets.pushSecret .Values.externalSecrets.pushSecret) }}
+{{- if $settings.generateSecret }}
+# generateSecret: this Job owns the Secret (never rendered by Helm, so Argo/Helm cannot rotate it).
+# Created once with a random password; the role password is re-synced to it on every run.
+if ! kubectl -n {{ .Release.Namespace }} get secret {{ $secret }} >/dev/null 2>&1; then
+  echo "Creating secret {{ $secret }} ..."
+  APP_NEW_PASSWORD="$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)"
+  if [ "${#APP_NEW_PASSWORD}" -ne 32 ]; then
+    echo "ERROR: could not generate a password for {{ $secret }}"
+    exit 1
+  fi
+  kubectl -n {{ .Release.Namespace }} create secret generic {{ $secret }} \
+    --from-literal=username={{ $settings.username }} \
+    --from-literal=password="$APP_NEW_PASSWORD"
+  unset APP_NEW_PASSWORD
+fi
+{{- else if and .Values.global.externalSecrets.deploy (or .Values.global.externalSecrets.pushSecret .Values.externalSecrets.pushSecret) }}
 echo "Creating PushSecret {{ $secret }} ..."
 echo '{{ include "common.app-db-push-secret" . | b64enc }}' | base64 --decode | kubectl -n {{ .Release.Namespace }} apply -f -
 kubectl -n {{ .Release.Namespace }} wait --for=condition=Ready pushsecret/{{ $secret }} --timeout=300s
@@ -183,4 +200,25 @@ CREATE ROLE :"app_user" LOGIN PASSWORD :'app_password' NOSUPERUSER NOCREATEDB NO
 \endif
 SELECT format('GRANT CONNECT ON DATABASE %I TO %I', current_database(), :'app_user') \gexec
 SQL
+{{- if $settings.generateSecret }}
+psql -X -q -v ON_ERROR_STOP=1 -d "$SERVICE_PGDB" -v app_user="$APP_PGUSER" -v app_password="$APP_PGPASSWORD" <<'SQL'
+ALTER ROLE :"app_user" WITH LOGIN PASSWORD :'app_password';
+SQL
+echo "Synced password of $APP_PGUSER to {{ $secret }}"
+{{- end }}
+{{- if $settings.readOnly }}
+# readOnly: SELECT on everything the table owner has and will create (e.g. tables created later by
+# migrations). Run as the owner, so no admin membership in the owner role is needed.
+echo "Granting read-only access on $SERVICE_PGUSER's schemas to $APP_PGUSER ..."
+PGPASSWORD="$SERVICE_PGPASS" psql -X -v ON_ERROR_STOP=1 -h "$PGHOST" -p "$PGPORT" -U "$SERVICE_PGUSER" -d "$SERVICE_PGDB" \
+  -v app_user="$APP_PGUSER" <<'SQL'
+ALTER DEFAULT PRIVILEGES GRANT USAGE ON SCHEMAS TO :"app_user";
+ALTER DEFAULT PRIVILEGES GRANT SELECT ON TABLES TO :"app_user";
+ALTER DEFAULT PRIVILEGES GRANT SELECT ON SEQUENCES TO :"app_user";
+SELECT format('GRANT USAGE ON SCHEMA %I TO %I', nspname, :'app_user'),
+       format('GRANT SELECT ON ALL TABLES IN SCHEMA %I TO %I', nspname, :'app_user'),
+       format('GRANT SELECT ON ALL SEQUENCES IN SCHEMA %I TO %I', nspname, :'app_user')
+FROM pg_namespace WHERE pg_get_userbyid(nspowner) = current_user \gexec
+SQL
+{{- end }}
 {{- end }}

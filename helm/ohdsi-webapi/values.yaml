@@ -73,6 +73,18 @@ postgres:
   password:
   # -- (string) Will create a Database for the individual service to help with developing it.
   separate: false
+  # -- (map) Optional second DB role (e.g. read-only for cohort-middleware), created by the dbcreate
+  # Job; credentials in the ohdsi-webapi-app-dbcreds secret. See helm/common/templates/_db_app_user.tpl.
+  appUser:
+    # -- (bool) Create the role.
+    enabled: false
+    # -- (string) Role name. Postgres roles are cluster-wide, so make it unique per commons.
+    username:
+    # -- (bool) The Job creates/owns ohdsi-webapi-app-dbcreds (random password, re-synced to the
+    # role on every run) instead of Helm, External Secrets or PushSecret.
+    generateSecret: false
+    # -- (bool) Grant SELECT on all of the owner's schemas, including tables created later by migrations.
+    readOnly: false
 
 # -- (map) Postgresql subchart settings if deployed separately option is set to "true".
 # Disable persistence by default so we can spin up and down ephemeral environments
