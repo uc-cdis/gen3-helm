@@ -24,6 +24,7 @@ Published versions of this chart are listed in the
 | externalSecrets.createK8sOhdsiWebApiConfigSecret | string | `false` | Override flag: will create the Helm "ohdsi-webapi-config" secret even if Secrets Manager is enabled (see global.ExternalSecrets.deploy). This is for when we need to override the global Secrets Manager flag for this service. |
 | externalSecrets.dbcreds | string | `nil` | Will override the name of the aws secrets manager secret. Default is "Values.global.environment-.Chart.Name-creds" |
 | externalSecrets.pushSecret | bool | `false` | Whether to create the database and Secrets Manager secrets via PushSecret. |
+| fenceClientSecretName | string | `"ohdsi-webapi-fence-client"` | Secret the client job owns for the Fence OIDC client creds (keys: client_id, client_secret). Not rendered by Helm. |
 | fenceUrl | string | `"http://fence-service"` |  |
 | global.atlasUrl | string | `"https://localhost"` |  |
 | global.externalSecrets.deploy | bool | `false` | Will use ExternalSecret resources to pull secrets from Secrets Manager instead of creating them locally. |
