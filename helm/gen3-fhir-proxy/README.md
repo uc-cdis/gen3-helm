@@ -29,6 +29,7 @@ Published versions of this chart are listed in the
 | config.debug | bool | `false` |  |
 | config.enableOpenTelemetryTraces | bool | `false` |  |
 | config.enablePrometheusMetrics | bool | `true` |  |
+| config.fhirBackendType | string | `""` |  |
 | config.fhirServerUrl | string | `""` |  |
 | config.gen3FhirProxyBaseUrl | string | `""` |  |
 | config.isUpstreamCallerTrustedReverseProxy | bool | `true` |  |

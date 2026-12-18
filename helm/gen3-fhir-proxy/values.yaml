@@ -104,8 +104,11 @@ config:
   # This should match the path exposed through revproxy.
   urlPrefix: "/fhir"
 
-  # External upstream FHIR server.
+  # Base URL of the FHIR backend.
   fhirServerUrl: ""
+
+  # Required: "fhir", "hapi", "gcp" or "aws".
+  fhirBackendType: ""
 
   # Internal Gen3 authorization service.
   arboristUrl: "http://arborist-service"

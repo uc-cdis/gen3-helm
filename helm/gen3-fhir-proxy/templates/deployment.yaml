@@ -94,7 +94,7 @@ spec:
             - name: FHIR_SERVER_URL
               value: {{ .Values.config.fhirServerUrl | quote }}
             - name: FHIR_BACKEND_TYPE
-              value: {{ .Values.config.fhirBackendType | default "" | quote }}
+              value: {{ required "config.fhirBackendType must be set: fhir, hapi, gcp or aws" .Values.config.fhirBackendType | quote }}
             - name: FHIR_BACKEND_GCP_SA_CREDS
               value: {{ ternary "/var/secrets/fhir-creds/service-account.json" (.Values.config.fhirBackendGcpSaCreds | default "") (not (empty .Values.externalSecrets.fhirCreds)) | quote }}
             - name: GEN3_FHIR_PROXY_BASE_URL
