@@ -125,7 +125,7 @@ Published versions of this chart are listed in the
 | service.port | int | `80` | The port number that the service exposes. |
 | service.type | string | `"ClusterIP"` | Type of service. Valid values are "ClusterIP", "NodePort", "LoadBalancer", "ExternalName". |
 | serviceAccount | map | `{"annotations":{},"create":true,"name":"hatchery-sa"}` | Service account to use or create. |
-| serviceAccount.annotations | map | `{}` | Annotations to add to the service account. |
+| serviceAccount.annotations | map | `{}` | Annotations to add to the service account. Only effective when global.crossplane.enabled and global.aws.enabled are both off. |
 | serviceAccount.create | bool | `true` | Specifies whether a service account should be created. |
 | serviceAccount.name | string | `"hatchery-sa"` | The name of the service account to use. If not set and create is true, a name is generated using the fullname template |
 | tolerations | list | `[]` | Tolerations to use for the deployment. |
