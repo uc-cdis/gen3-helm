@@ -327,6 +327,7 @@ serviceAccount:
   # -- (bool) Specifies whether a service account should be created.
   create: true
   # -- (map) Annotations to add to the service account.
+  # Only effective when global.crossplane.enabled and global.aws.enabled are both off
   annotations: {}
   # -- (string) The name of the service account to use.
   # If not set and create is true, a name is generated using the fullname template
