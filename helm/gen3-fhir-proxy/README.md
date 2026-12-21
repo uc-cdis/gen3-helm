@@ -46,8 +46,6 @@ Published versions of this chart are listed in the
 | global.environment | string | `"default"` |  |
 | global.externalSecrets.deploy | bool | `false` |  |
 | global.minAvailable | int | `1` |  |
-| global.netPolicy.dbSubnet | string | `""` |  |
-| global.netPolicy.enabled | bool | `false` |  |
 | global.pdb | bool | `false` |  |
 | global.topologySpread.enabled | bool | `false` |  |
 | global.topologySpread.maxSkew | int | `1` |  |
@@ -56,8 +54,6 @@ Published versions of this chart are listed in the
 | image.repository | string | `"quay.io/cdis/gen3-fhir-proxy"` |  |
 | image.tag | string | `""` |  |
 | metricsEnabled | bool | `true` |  |
-| netPolicy.egressApps[0] | string | `"arborist"` |  |
-| netPolicy.ingressApps[0] | string | `"revproxy"` |  |
 | partOf | string | `"backend"` |  |
 | podAnnotations | object | `{}` |  |
 | release | string | `"dev"` |  |

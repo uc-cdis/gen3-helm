@@ -57,17 +57,6 @@ Selector labels
 {{- end }}
 
 {{/*
-Create the name of the service account to use
-*/}}
-{{- define "gen3-fhir-proxy.serviceAccountName" -}}
-{{- if .Values.serviceAccount.create }}
-{{- default (include "gen3-fhir-proxy.fullname" .) .Values.serviceAccount.name }}
-{{- else }}
-{{- default "default" .Values.serviceAccount.name }}
-{{- end }}
-{{- end }}
-
-{{/*
 Define environment
 */}}
 {{- define "gen3-fhir-proxy.environment" -}}

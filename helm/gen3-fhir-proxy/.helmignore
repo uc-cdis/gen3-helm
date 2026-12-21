@@ -28,4 +28,3 @@ venv/
 .idea/
 *.tmproj
 .vscode/
-*.tgz

@@ -6,10 +6,6 @@ global:
   pdb: false
   minAvailable: 1
 
-  netPolicy:
-    enabled: false
-    dbSubnet: ""
-
   autoscaling:
     enabled: false
     minReplicas: 1
@@ -81,12 +77,6 @@ service:
   type: ClusterIP
   port: 8007
   targetPort: 8000
-
-netPolicy:
-  ingressApps:
-    - revproxy
-  egressApps:
-    - arborist
 
 release: "dev"
 criticalService: "false"
