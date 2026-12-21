@@ -110,7 +110,7 @@ spec:
             - name: GEN3_FHIR_PROXY_URL_PREFIX
               value: {{ .Values.config.urlPrefix | quote }}
             - name: FHIR_SERVER_URL
-              value: {{ .Values.config.fhirServerUrl | quote }}
+              value: {{ required "config.fhirServerUrl must be set" .Values.config.fhirServerUrl | quote }}
             - name: FHIR_BACKEND_TYPE
               value: {{ required "config.fhirBackendType must be set: fhir, hapi, gcp or aws" .Values.config.fhirBackendType | quote }}
             - name: FHIR_BACKEND_GCP_SA_CREDS

@@ -2,6 +2,7 @@
 
 global:
   environment: default
+  hostname: localhost
 
   pdb: false
   minAvailable: 1
@@ -94,7 +95,7 @@ config:
   # This should match the path exposed through revproxy.
   urlPrefix: "/fhir"
 
-  # Base URL of the FHIR backend.
+  # Required: base URL of the FHIR backend.
   fhirServerUrl: ""
 
   # Required: "fhir", "hapi", "gcp" or "aws".
