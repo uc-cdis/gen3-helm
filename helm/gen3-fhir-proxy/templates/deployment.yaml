@@ -129,6 +129,3 @@ spec:
               value: {{ .Values.config.enableOpenTelemetryTraces | quote }}
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
               value: {{ .Values.config.otelExporterOtlpEndpoint | quote }}
-            {{- with .Values.extraEnv }}
-            {{- toYaml . | nindent 12 }}
-            {{- end }}
