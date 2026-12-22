@@ -165,7 +165,7 @@ Published versions of this chart are listed in the
 | image.initContainers[0].command | list | `["cp","/app/build/plugins/authorizer","/opt/funnel/plugin-binaries/auth-plugin"]` | Arguments to pass to the init container. |
 | image.initContainers[0].image | string | `"quay.io/cdis/funnel-gen3-plugin"` | The Docker image repository for the Funnel init/plugin container. |
 | image.initContainers[0].pullPolicy | string | `"Always"` | When to pull the image. This value should be "Always" to ensure the latest image is used. |
-| image.initContainers[0].tag | string | `"funnel-v0.12.3"` | The Docker image tag for the Funnel init/plugin container. |
+| image.initContainers[0].tag | string | `"funnel-v0.12.3"` | The Docker image tag for the Funnel init/plugin container. #TODO: Revert this to `main-gen3` once the plugin container is updated to support the new Funnel config format. |
 | image.pullPolicy | string | `"Always"` | When to pull the image. This value should be "Always" to ensure the latest image is used. |
 | image.repository | string | `"quay.io/cdis/funnel"` | The Docker image repository for the Funnel service. |
 | image.tag | string | `"main-gen3"` |  |

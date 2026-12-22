@@ -142,7 +142,7 @@ image:
     - name: plugin
       # -- (string) The Docker image repository for the Funnel init/plugin container.
       image: quay.io/cdis/funnel-gen3-plugin
-      # -- (string) The Docker image tag for the Funnel init/plugin container.
+      # -- (string) The Docker image tag for the Funnel init/plugin container. #TODO: Revert this to `main-gen3` once the plugin container is updated to support the new Funnel config format.
       tag: funnel-v0.12.3
       # -- (string) When to pull the image. This value should be "Always" to ensure the latest image is used.
       pullPolicy: Always
