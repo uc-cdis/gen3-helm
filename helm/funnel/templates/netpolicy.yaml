@@ -153,23 +153,27 @@ spec:
   podSelector:
     matchLabels:
       app: funnel-worker
+  {{- $kubeapiIPs := list }}
+  {{- if .Values.global.kubeapi_endpoints.enabled }}
+    {{- $kubeapiIPs = .Values.global.kubeapi_endpoints.ip | default list }}
+  {{- else }}
+    {{- /* Regular helm installs can look up the kubeapi endpoints. Argo (helm template) returns an empty result. */}}
+    {{- $ep := lookup "v1" "Endpoints" "default" "kubernetes" | default dict }}
+    {{- range ($ep.subsets | default list) }}
+      {{- range (.addresses | default list) }}
+        {{- $kubeapiIPs = append $kubeapiIPs .ip }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- if not $kubeapiIPs }}
+    {{- fail "funnel-worker-to-kubeapi-egress: could not determine kube-apiserver endpoint IPs. The 'kubernetes' Endpoints lookup returned nothing (expected under Argo CD / helm template). Set global.kubeapi_endpoints.enabled=true and list the IPs in global.kubeapi_endpoints.ip." }}
+  {{- end }}
   egress:
-    {{- if .Values.global.kubeapi_endpoints.enabled }}
     - to:
-      {{- range .Values.global.kubeapi_endpoints.ip }}
+      {{- range $kubeapiIPs }}
       - ipBlock:
           cidr: {{ . }}/16
       {{- end }}
-    {{- else }}
-      # Regular (non-argo) helm installations can perform a lookup to get the kubeapi endpoints and allow access to those
-      {{- range (lookup "v1" "Endpoints" "default" "kubernetes").subsets }} 
-    - to:
-        {{- range .addresses }}
-        - ipBlock:
-            cidr: {{ .ip }}/16
-        {{- end }}
-      {{- end }}
-    {{- end }}
       ports:
       - protocol: TCP
         port: 443

@@ -18,19 +18,7 @@ Published versions of this chart are listed in the
 
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
-| AWSBatch.DisableReconciler | bool | `true` |  |
-| AWSBatch.JobDefinition | string | `"funnel-job-def"` |  |
-| AWSBatch.JobQueue | string | `"funnel-job-queue"` |  |
-| AWSBatch.Key | string | `""` |  |
-| AWSBatch.ReconcileRate | string | `"10s"` |  |
-| AWSBatch.Region | string | `""` |  |
-| AWSBatch.Secret | string | `""` |  |
-| AmazonS3.AWSConfig.Key | string | `""` |  |
-| AmazonS3.AWSConfig.MaxRetries | int | `10` |  |
-| AmazonS3.AWSConfig.Secret | string | `""` |  |
-| AmazonS3.Disabled | bool | `false` |  |
-| AmazonS3.SSE.CustomerKeyFile | string | `""` |  |
-| AmazonS3.SSE.KMSKey | string | `""` |  |
+| AmazonS3 | object | `{"AWSConfig":{"Key":"","MaxRetries":10,"Secret":""},"Disabled":false,"SSE":{"CustomerKeyFile":"","KMSKey":""}}` | ----------------------------------------------------------------------------- |
 | BoltDB | object | `{"Path":"./funnel-work-dir/funnel.db"}` | Local file database configuration. |
 | Compute | string | `"kubernetes"` |  |
 | Database | string | `"postgres"` |  |
@@ -41,20 +29,8 @@ Published versions of this chart are listed in the
 | DynamoDB.AWSConfig.Region | string | `""` |  |
 | DynamoDB.AWSConfig.Secret | string | `""` |  |
 | DynamoDB.TableBasename | string | `"funnel"` |  |
-| Elastic.IndexPrefix | string | `"funnel"` |  |
-| Elastic.URL | string | `"http://localhost:9200"` |  |
 | EventWriters[0] | string | `"postgres"` |  |
 | EventWriters[1] | string | `"log"` |  |
-| FTPStorage.Disabled | bool | `false` |  |
-| FTPStorage.Password | string | `"anonymous"` |  |
-| FTPStorage.Timeout | string | `"10s"` |  |
-| FTPStorage.User | string | `"anonymous"` |  |
-| GoogleStorage.CredentialsFile | string | `""` |  |
-| GoogleStorage.Disabled | bool | `false` |  |
-| GridEngine.Template | string | `"#!bin/bash\n#$ -N {{.TaskId}}\n#$ -o {{.WorkDir}}/funnel-stdout\n#$ -e {{.WorkDir}}/funnel-stderr\n#$ -l nodes=1\n{{if ne .Cpus 0 -}}\n{{printf \"#$ -pe mpi %d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"#$ -l h_vmem=%.0fG\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"#$ -l h_fsize=%.0fG\" .DiskGb}}\n{{- end}}\n\n{{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}\n"` |  |
-| GridEngine.TemplateFile | string | `""` |  |
-| HTCondor | object | `{"DisableReconciler":true,"ReconcileRate":"10s","Template":"universe = vanilla\ngetenv = True\nexecutable = {{.Executable}}\narguments = worker run --config {{.Config}} --task-id {{.TaskId}}\nlog = {{.WorkDir}}/condor-event-log\nerror = {{.WorkDir}}/funnel-stderr\noutput = {{.WorkDir}}/funnel-stdout\nshould_transfer_files = YES\nwhen_to_transfer_output = ON_EXIT_OR_EVICT\n{{if ne .Cpus 0 -}}\n{{printf \"request_cpus = %d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"request_memory = %.0f GB\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"request_disk = %.0f GB\" .DiskGb}}\n{{- end}}\n\nqueue\n","TemplateFile":""}` | HTCondor compute backend configuration. |
-| HTTPStorage.Timeout | string | `"30s"` |  |
 | Kafka.Topic | string | `"funnel"` |  |
 | Kubernetes.DisableJobCleanup | bool | `false` |  |
 | Kubernetes.DisableReconciler | bool | `false` |  |
@@ -78,7 +54,26 @@ Published versions of this chart are listed in the
 | Kubernetes.Resources.Limits.DiskGb | string | `"4096Mi"` |  |
 | Kubernetes.Resources.Limits.RamGb | string | `"4096Mi"` |  |
 | Kubernetes.ServiceAccount | string | `""` |  |
-| Kubernetes.Storage.type | string | `"mountpoint_s3"` |  |
+| Kubernetes.Storage.WorkspaceVolume | string | `"workspace"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].apiVersion | string | `"v1"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].kind | string | `"PersistentVolume"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].metadata.name | string | `"funnel-worker-pv-{{.TaskId}}"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.accessModes[0] | string | `"ReadWriteMany"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.capacity.storage | string | `"10Mi"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.csi.driver | string | `"efs.csi.aws.com"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.csi.volumeAttributes.encryptInTransit | string | `"true"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.csi.volumeHandle | string | `"s3files:__S3FILES_FILESYSTEM_ID__"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.mountOptions[0] | string | `"tls"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.mountOptions[1] | string | `"noresvport"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.persistentVolumeReclaimPolicy | string | `"Retain"` |  |
+| Kubernetes.Storage.persistentVolumeTemplates[0].spec.storageClassName | string | `""` |  |
+| Kubernetes.Storage.volumeClaimTemplates[0].metadata.name | string | `"workspace"` |  |
+| Kubernetes.Storage.volumeClaimTemplates[0].spec.accessModes[0] | string | `"ReadWriteMany"` |  |
+| Kubernetes.Storage.volumeClaimTemplates[0].spec.resources.requests.storage | string | `"10Mi"` |  |
+| Kubernetes.Storage.volumeClaimTemplates[0].spec.storageClassName | string | `""` |  |
+| Kubernetes.Storage.volumeClaimTemplates[0].spec.volumeName | string | `"funnel-worker-pv-{{.TaskId}}"` |  |
+| Kubernetes.Storage.volumeMounts[0].mountPath | string | `"/mnt/s3"` |  |
+| Kubernetes.Storage.volumeMounts[0].name | string | `"workspace"` |  |
 | Kubernetes.Timeout.duration | string | `"300s"` |  |
 | Kubernetes.Tolerations | list | `[]` |  |
 | Kubernetes.Worker.Annotations."karpenter.sh/do-not-disrupt" | string | `"true"` |  |
@@ -87,7 +82,6 @@ Published versions of this chart are listed in the
 | Kubernetes.Worker.completions | int | `1` |  |
 | Kubernetes.Worker.restartPolicy | string | `"Never"` |  |
 | Kubernetes.WorkerTemplate | string | `""` |  |
-| LocalStorage | object | `{"AllowedDirs":["./"]}` | Local file system storage configuration. |
 | Logger.Formatter | string | `"json"` |  |
 | Logger.Level | string | `"debug"` |  |
 | Logger.OutputFile | string | `""` |  |
@@ -100,10 +94,6 @@ Published versions of this chart are listed in the
 | Node.Resources.RamGb | float | `0` |  |
 | Node.Timeout.disabled | bool | `true` |  |
 | Node.UpdateRate | string | `"5s"` |  |
-| PBS.DisableReconciler | bool | `true` |  |
-| PBS.ReconcileRate | string | `"10s"` |  |
-| PBS.Template | string | `"#!bin/bash\n#PBS -N {{.TaskId}}\n#PBS -o {{.WorkDir}}/funnel-stdout\n#PBS -e {{.WorkDir}}/funnel-stderr\n{{if ne .Cpus 0 -}}\n{{printf \"#PBS -l nodes=1:ppn=%d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"#PBS -l mem=%.0fgb\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"#PBS -l file=%.0fgb\" .DiskGb}}\n{{- end}}\n\n{{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}\n"` |  |
-| PBS.TemplateFile | string | `""` |  |
 | Plugins.Params.OidcClientId | string | `"FUNNEL_PLUGIN_OIDC_CLIENT_ID_PLACEHOLDER"` |  |
 | Plugins.Params.OidcClientSecret | string | `"FUNNEL_PLUGIN_OIDC_CLIENT_SECRET_PLACEHOLDER"` |  |
 | Plugins.Params.S3Url | string | `"FUNNEL_PLUGIN_S3URL_PLACEHOLDER"` |  |
@@ -125,25 +115,14 @@ Published versions of this chart are listed in the
 | Server.DisableHTTPCache | bool | `true` |  |
 | Server.HTTPPort | string | `"8000"` |  |
 | Server.HostName | string | `"funnel"` |  |
+| Server.MaxResponseBytes | int | `67108864` |  |
 | Server.RPCPort | string | `"9090"` |  |
-| Slurm.DisableReconciler | bool | `true` |  |
-| Slurm.ReconcileRate | string | `"10s"` |  |
-| Slurm.Template | string | `"#!/bin/bash\n#SBATCH --job-name {{.TaskId}}\n#SBATCH --ntasks 1\n#SBATCH --error {{.WorkDir}}/funnel-stderr\n#SBATCH --output {{.WorkDir}}/funnel-stdout\n{{if ne .Cpus 0 -}}\n{{printf \"#SBATCH --cpus-per-task %d\" .Cpus}}\n{{- end}}\n{{if ne .RamGb 0.0 -}}\n{{printf \"#SBATCH --mem %.0fGB\" .RamGb}}\n{{- end}}\n{{if ne .DiskGb 0.0 -}}\n{{printf \"#SBATCH --tmp %.0fGB\" .DiskGb}}\n{{- end}}\n\n{{.Executable}} worker run --config {{.Config}} --taskID {{.TaskId}}\n"` |  |
-| Slurm.TemplateFile | string | `""` |  |
-| Swift.AuthURL | string | `""` |  |
-| Swift.ChunkSizeBytes | int | `500000000` |  |
-| Swift.Disabled | bool | `false` |  |
-| Swift.Password | string | `""` |  |
-| Swift.RegionName | string | `""` |  |
-| Swift.TenantID | string | `""` |  |
-| Swift.TenantName | string | `""` |  |
-| Swift.UserName | string | `""` |  |
 | Worker.LeaveWorkDir | bool | `true` |  |
 | Worker.LogTailSize | int | `10000` |  |
 | Worker.LogUpdateRate | string | `"5s"` |  |
 | Worker.MaxParallelTransfers | int | `10` |  |
 | Worker.PollingRate | string | `"5s"` |  |
-| Worker.WorkDir | string | `"./funnel-work-dir"` |  |
+| Worker.WorkDir | string | `"/opt/funnel/funnel-work-dir"` |  |
 | authenticationSource | string | `"pod"` |  |
 | cleanup.enabled | bool | `false` |  |
 | cleanup.schedule | string | `""` |  |
@@ -182,11 +161,11 @@ Published versions of this chart are listed in the
 | global.topologySpread.enabled | bool | `false` | Whether to enable topology spread constraints for all subcharts that support it. |
 | global.topologySpread.maxSkew | int | `1` | The maxSkew to use for topology spread constraints. Defaults to 1. |
 | global.topologySpread.topologyKey | string | `"topology.kubernetes.io/zone"` | The topology key to use for spreading. Defaults to "topology.kubernetes.io/zone". |
-| image.initContainers | map | `[{"command":["cp","/app/build/plugins/authorizer","/opt/funnel/plugin-binaries/auth-plugin"],"image":"quay.io/cdis/funnel-gen3-plugin","name":"plugin","pullPolicy":"Always","tag":"main-gen3","volumeMounts":[{"mountPath":"/opt/funnel/plugin-binaries","name":"plugin-volume"}]},{"args":["-c","# Create a funnel-patched.conf since /etc/config/funnel.conf is readonly\nCONFIG=/tmp/funnel-patched.conf\ncp /etc/config/funnel.conf $CONFIG\n\nnamespace=$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace)\nJOBS_NAMESPACE=workflow-pods-$namespace\nS3_URL=gen3-workflow-service.$namespace.svc.cluster.local\nDB_HOST=$DB_HOST:5432\n\n# `Kubernetes.JobsNamespace` has to be configured manually because of templating\n# limitations. This ensures it is configured to the value that is hardcoded elsewhere.\nconfigured=$(yq -r '.Kubernetes.JobsNamespace' \"$CONFIG\")\nif [[ \"$configured\" != \"$JOBS_NAMESPACE\" ]]; then\n  echo \"ERROR: funnel.Kubernetes.JobsNamespace is set to '$configured' instead of '$JOBS_NAMESPACE'. Please fix the configuration\" >&2\n  exit 1\nfi\n\necho \"======= Funnel configuration =======\"\necho \"  Kubernetes.JobsNamespace   : $JOBS_NAMESPACE\"\necho \"  Plugins.Params.OidcClientId: $FUNNEL_OIDC_CLIENT_ID\"\necho \"  Plugins.Params.S3Url       : $S3_URL\"\necho \"  Postgres.Host              : $DB_HOST\"\necho \"  Postgres.Database          : $DB_DATABASE\"\necho \"  Postgres.User              : $DB_USER\"\necho \"====================================\"\n\n# Replace placeholders with actual values (in-place)\nsed -i \"s|FUNNEL_PLUGIN_OIDC_CLIENT_ID_PLACEHOLDER|${FUNNEL_OIDC_CLIENT_ID}|g\" $CONFIG\nsed -i \"s|FUNNEL_PLUGIN_OIDC_CLIENT_SECRET_PLACEHOLDER|${FUNNEL_OIDC_CLIENT_SECRET}|g\" $CONFIG\nsed -i \"s|FUNNEL_PLUGIN_S3URL_PLACEHOLDER|${S3_URL}|g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_HOST_PLACEHOLDER/${DB_HOST}/g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_DATABASE_PLACEHOLDER/${DB_DATABASE}/g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_USER_PLACEHOLDER/${DB_USER}/g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_PASSWORD_PLACEHOLDER/${DB_PASSWORD}/g\" $CONFIG\n"],"command":["/bin/bash"],"env":[{"name":"FUNNEL_OIDC_CLIENT_ID","valueFrom":{"secretKeyRef":{"key":"client_id","name":"funnel-oidc-client","optional":false}}},{"name":"FUNNEL_OIDC_CLIENT_SECRET","valueFrom":{"secretKeyRef":{"key":"client_secret","name":"funnel-oidc-client","optional":false}}},{"name":"DB_HOST","valueFrom":{"secretKeyRef":{"key":"host","name":"funnel-dbcreds","optional":false}}},{"name":"DB_USER","valueFrom":{"secretKeyRef":{"key":"username","name":"funnel-dbcreds","optional":false}}},{"name":"DB_PASSWORD","valueFrom":{"secretKeyRef":{"key":"password","name":"funnel-dbcreds","optional":false}}},{"name":"DB_DATABASE","valueFrom":{"secretKeyRef":{"key":"database","name":"funnel-dbcreds","optional":false}}}],"image":"quay.io/cdis/awshelper","name":"config-updater","tag":"master","volumeMounts":[{"mountPath":"/tmp","name":"funnel-patched-config-volume"},{"mountPath":"/etc/config/funnel.conf","name":"funnel-config-volume","subPath":"funnel-server.yaml"}]}]` | Configuration for the Funnel init container. |
+| image.initContainers | map | `[{"command":["cp","/app/build/plugins/authorizer","/opt/funnel/plugin-binaries/auth-plugin"],"image":"quay.io/cdis/funnel-gen3-plugin","name":"plugin","pullPolicy":"Always","tag":"funnel-v0.12.3","volumeMounts":[{"mountPath":"/opt/funnel/plugin-binaries","name":"plugin-volume"}]},{"args":["-c","# Create a funnel-patched.conf since /etc/config/funnel.conf is readonly\nCONFIG=/tmp/funnel-patched.conf\ncp /etc/config/funnel.conf $CONFIG\n\nnamespace=$(cat /var/run/secrets/kubernetes.io/serviceaccount/namespace)\nJOBS_NAMESPACE=workflow-pods-$namespace\nS3_URL=gen3-workflow-service.$namespace.svc.cluster.local\nDB_HOST=$DB_HOST:5432\n\n# `Kubernetes.JobsNamespace` has to be configured manually because of templating\n# limitations. This ensures it is configured to the value that is hardcoded elsewhere.\nconfigured=$(yq -r '.Kubernetes.JobsNamespace' \"$CONFIG\")\nif [[ \"$configured\" != \"$JOBS_NAMESPACE\" ]]; then\n  echo \"ERROR: funnel.Kubernetes.JobsNamespace is set to '$configured' instead of '$JOBS_NAMESPACE'. Please fix the configuration\" >&2\n  exit 1\nfi\n\necho \"======= Funnel configuration =======\"\necho \"  Kubernetes.JobsNamespace   : $JOBS_NAMESPACE\"\necho \"  Plugins.Params.OidcClientId: $FUNNEL_OIDC_CLIENT_ID\"\necho \"  Plugins.Params.S3Url       : $S3_URL\"\necho \"  Postgres.Host              : $DB_HOST\"\necho \"  Postgres.Database          : $DB_DATABASE\"\necho \"  Postgres.User              : $DB_USER\"\necho \"====================================\"\n\n# Replace placeholders with actual values (in-place)\nsed -i \"s|FUNNEL_PLUGIN_OIDC_CLIENT_ID_PLACEHOLDER|${FUNNEL_OIDC_CLIENT_ID}|g\" $CONFIG\nsed -i \"s|FUNNEL_PLUGIN_OIDC_CLIENT_SECRET_PLACEHOLDER|${FUNNEL_OIDC_CLIENT_SECRET}|g\" $CONFIG\nsed -i \"s|FUNNEL_PLUGIN_S3URL_PLACEHOLDER|${S3_URL}|g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_HOST_PLACEHOLDER/${DB_HOST}/g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_DATABASE_PLACEHOLDER/${DB_DATABASE}/g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_USER_PLACEHOLDER/${DB_USER}/g\" $CONFIG\nsed -i \"s/FUNNEL_POSTGRES_PASSWORD_PLACEHOLDER/${DB_PASSWORD}/g\" $CONFIG\n"],"command":["/bin/bash"],"env":[{"name":"FUNNEL_OIDC_CLIENT_ID","valueFrom":{"secretKeyRef":{"key":"client_id","name":"funnel-oidc-client","optional":false}}},{"name":"FUNNEL_OIDC_CLIENT_SECRET","valueFrom":{"secretKeyRef":{"key":"client_secret","name":"funnel-oidc-client","optional":false}}},{"name":"DB_HOST","valueFrom":{"secretKeyRef":{"key":"host","name":"funnel-dbcreds","optional":false}}},{"name":"DB_USER","valueFrom":{"secretKeyRef":{"key":"username","name":"funnel-dbcreds","optional":false}}},{"name":"DB_PASSWORD","valueFrom":{"secretKeyRef":{"key":"password","name":"funnel-dbcreds","optional":false}}},{"name":"DB_DATABASE","valueFrom":{"secretKeyRef":{"key":"database","name":"funnel-dbcreds","optional":false}}}],"image":"quay.io/cdis/awshelper","name":"config-updater","tag":"master","volumeMounts":[{"mountPath":"/tmp","name":"funnel-patched-config-volume"},{"mountPath":"/etc/config/funnel.conf","name":"funnel-config-volume","subPath":"funnel-server.yaml"}]}]` | Configuration for the Funnel init container. |
 | image.initContainers[0].command | list | `["cp","/app/build/plugins/authorizer","/opt/funnel/plugin-binaries/auth-plugin"]` | Arguments to pass to the init container. |
 | image.initContainers[0].image | string | `"quay.io/cdis/funnel-gen3-plugin"` | The Docker image repository for the Funnel init/plugin container. |
 | image.initContainers[0].pullPolicy | string | `"Always"` | When to pull the image. This value should be "Always" to ensure the latest image is used. |
-| image.initContainers[0].tag | string | `"main-gen3"` | The Docker image tag for the Funnel init/plugin container. |
+| image.initContainers[0].tag | string | `"funnel-v0.12.3"` | The Docker image tag for the Funnel init/plugin container. #TODO: Revert this to `main-gen3` once the plugin container is updated to support the new Funnel config format. |
 | image.pullPolicy | string | `"Always"` | When to pull the image. This value should be "Always" to ensure the latest image is used. |
 | image.repository | string | `"quay.io/cdis/funnel"` | The Docker image repository for the Funnel service. |
 | image.tag | string | `"main-gen3"` |  |
