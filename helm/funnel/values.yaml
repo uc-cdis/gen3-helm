@@ -526,6 +526,9 @@ Server:
 
   # Port used for RPC communication.
   RPCPort: "9090"
+  
+  # The maximum number of bytes that the server will read from a request body. Set to 64 MB by default.
+  MaxResponseBytes: 67108864
 
   # Require basic authentication for the server APIs using a password.
   # If used, make sure to properly restrict access to the config file

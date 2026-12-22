@@ -115,6 +115,7 @@ Published versions of this chart are listed in the
 | Server.DisableHTTPCache | bool | `true` |  |
 | Server.HTTPPort | string | `"8000"` |  |
 | Server.HostName | string | `"funnel"` |  |
+| Server.MaxResponseBytes | int | `67108864` |  |
 | Server.RPCPort | string | `"9090"` |  |
 | Worker.LeaveWorkDir | bool | `true` |  |
 | Worker.LogTailSize | int | `10000` |  |
