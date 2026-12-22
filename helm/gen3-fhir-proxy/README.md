@@ -45,6 +45,7 @@ Published versions of this chart are listed in the
 | global.autoscaling.minReplicas | int | `1` |  |
 | global.environment | string | `"default"` |  |
 | global.externalSecrets.deploy | bool | `false` |  |
+| global.externalSecrets.separateSecretStore | bool | `false` |  |
 | global.hostname | string | `"localhost"` |  |
 | global.minAvailable | int | `1` |  |
 | global.pdb | bool | `false` |  |

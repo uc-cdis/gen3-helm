@@ -21,6 +21,7 @@ global:
 
   externalSecrets:
     deploy: false
+    separateSecretStore: false
 
 autoscaling: {}
 
