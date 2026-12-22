@@ -76,7 +76,7 @@ resources:
 
 service:
   type: ClusterIP
-  port: 8007
+  port: 80
   targetPort: 8000
 
 release: "dev"
