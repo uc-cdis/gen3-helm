@@ -55,14 +55,3 @@ Selector labels
   {{- (include "common.selectorLabels" .)}}
 {{- end }}
 {{- end }}
-
-{{/*
-Define environment
-*/}}
-{{- define "gen3-fhir-proxy.environment" -}}
-{{- if .Values.global }}
-{{- .Values.global.environment }}
-{{- else}}
-{{- .Values.environment }}
-{{- end }}
-{{- end }}
