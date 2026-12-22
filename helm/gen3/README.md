@@ -132,10 +132,8 @@ Published versions of this chart are listed in the
 | gen3-analysis | map | `{"enabled":false}` | Configurations for gen3-analysis chart. |
 | gen3-analysis.enabled | bool | `false` | Whether to deploy the gen3-analysis subchart. |
 | gen3-embeddings | map | `{"enabled":false}` | Configurations for gen3-embeddings chart. |
-| gen3-fhir-proxy.enabled | bool | `false` |  |
-| gen3-fhir-proxy.image.pullPolicy | string | `"IfNotPresent"` |  |
-| gen3-fhir-proxy.image.repository | string | `"gen3-fhir-proxy"` |  |
-| gen3-fhir-proxy.image.tag | string | `"dev"` |  |
+| gen3-fhir-proxy | map | `{"enabled":false}` | Configurations for gen3-fhir-proxy chart. |
+| gen3-fhir-proxy.enabled | bool | `false` | Whether to deploy the gen3-fhir-proxy subchart. |
 | gen3-user-data-library | map | `{"enabled":false}` | Configurations for gen3-user-data-library chart. |
 | gen3-user-data-library.enabled | bool | `false` | Whether to deploy the gen3-user-data-library subchart. |
 | gen3-workflow | map | `{"enabled":false}` | Configurations for gen3-workflow chart. |
