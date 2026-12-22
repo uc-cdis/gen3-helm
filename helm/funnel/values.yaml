@@ -396,7 +396,7 @@ Kubernetes:
   ForbiddenPathPrefixes: []
   # ReconcileRate is how often the compute backend compares states in Funnel's backend
   # to those reported by the backend
-  # Kubernetes Namespace to spawn jobs within
+  # Kubernetes Namespace where the server is running
   Namespace: ""
   # Kubernetes Namespace to spawn jobs within
   JobsNamespace: ""
