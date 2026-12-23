@@ -218,6 +218,11 @@ fence:
     # -- (bool) Will echo what files we are seeing on dbgap ftp to Slack.
     slack_send_dbgap: false
 
+# -- (map) Configurations for gen3-fhir-proxy chart.
+gen3-fhir-proxy:
+  # -- (bool) Whether to deploy the gen3-fhir-proxy subchart.
+  enabled: false
+
 # -- (map) Configurations for frontend-framework chart.
 frontend-framework:
   # -- (bool) Whether to deploy the frontend-framework subchart.

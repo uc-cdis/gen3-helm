@@ -1,0 +1,132 @@
+# Default values for gen3-fhir-proxy.
+
+global:
+  environment: default
+  hostname: localhost
+
+  pdb: false
+  minAvailable: 1
+
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 3
+    averageCPUValue: 500m
+    averageMemoryValue: 500Mi
+
+  topologySpread:
+    enabled: false
+    topologyKey: "topology.kubernetes.io/zone"
+    maxSkew: 1
+
+  externalSecrets:
+    deploy: false
+    separateSecretStore: false
+
+autoscaling: {}
+
+metricsEnabled: true
+
+podAnnotations: {}
+
+replicaCount: 1
+
+revisionHistoryLimit: 2
+
+strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0
+
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 100
+        podAffinityTerm:
+          labelSelector:
+            matchExpressions:
+              - key: app
+                operator: In
+                values:
+                  - gen3-fhir-proxy
+          topologyKey: "kubernetes.io/hostname"
+
+image:
+  repository: quay.io/cdis/gen3-fhir-proxy
+  pullPolicy: IfNotPresent
+  tag: ""
+
+externalSecrets:
+  fhirCreds: ""
+
+# For fhirBackendType "aws" (untested): create it and give it an IAM role (IRSA annotation or EKS Pod Identity).
+# Off: the pod uses the namespace's default service account, or the existing one named in `name`.
+serviceAccount:
+  create: false
+  # Defaults to gen3-fhir-proxy-sa when create is true.
+  name: ""
+  annotations: {}
+  # eks.amazonaws.com/role-arn: "arn:aws:iam::<account-id>:role/<role-name>"
+
+volumes:
+  - name: prometheus-multiproc
+    emptyDir: {}
+
+volumeMounts:
+  - name: prometheus-multiproc
+    mountPath: /var/tmp/prometheus_metrics
+
+resources:
+  limits:
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+
+release: "dev"
+criticalService: "false"
+partOf: "backend"
+
+selectorLabels:
+  app: gen3-fhir-proxy
+
+commonLabels:
+  app: gen3-fhir-proxy
+
+config:
+  debug: false
+
+  # This should match the path exposed through revproxy.
+  urlPrefix: "/fhir"
+
+  # Required: base URL of the FHIR backend.
+  fhirServerUrl: ""
+
+  # Required: "fhir", "hapi", "gcp" or "aws".
+  fhirBackendType: ""
+
+  # Required for "aws": the HealthLake data store's region, used to sign requests.
+  fhirBackendAwsRegion: ""
+
+  # Internal Gen3 authorization service.
+  arboristUrl: "http://arborist-service"
+
+  # gen3-fhir-proxy is behind Gen3 revproxy.
+  isUpstreamCallerTrustedReverseProxy: true
+
+  # Canonical public base URL of this proxy (e.g. https://fhir.example.org/fhir).
+  # Defaults to https://{global.hostname}{urlPrefix} when unset.
+  gen3FhirProxyBaseUrl: ""
+
+  enablePrometheusMetrics: true
+  prometheusMultiprocDir: /var/tmp/prometheus_metrics
+
+  enableOpenTelemetryTraces: false
+  # The cluster-wide Alloy (also the proxy's own default).
+  otelExporterOtlpEndpoint: "http://alloy.monitoring:4318"
