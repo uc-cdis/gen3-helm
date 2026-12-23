@@ -43,6 +43,9 @@ spec:
       affinity:
         {{- toYaml . | nindent 8 }}
       {{- end }}
+      {{- with include "gen3-fhir-proxy.serviceAccountName" . }}
+      serviceAccountName: {{ . }}
+      {{- end }}
       # The 5 s preStop sleep plus uvicorn's 25 s graceful shutdown (dockerrun.bash), plus margin.
       terminationGracePeriodSeconds: 35
 
@@ -115,6 +118,10 @@ spec:
               value: {{ required "config.fhirBackendType must be set: fhir, hapi, gcp or aws" .Values.config.fhirBackendType | quote }}
             - name: FHIR_BACKEND_GCP_SA_CREDS
               value: {{ ternary "/var/secrets/fhir-creds/service-account.json" (.Values.config.fhirBackendGcpSaCreds | default "") (not (empty .Values.externalSecrets.fhirCreds)) | quote }}
+            {{- if eq (lower .Values.config.fhirBackendType) "aws" }}
+            - name: FHIR_BACKEND_AWS_REGION
+              value: {{ required "config.fhirBackendAwsRegion must be set when config.fhirBackendType is aws" .Values.config.fhirBackendAwsRegion | quote }}
+            {{- end }}
             - name: GEN3_FHIR_PROXY_BASE_URL
               value: {{ .Values.config.gen3FhirProxyBaseUrl | default (printf "https://%s%s" .Values.global.hostname .Values.config.urlPrefix) | quote }}
             - name: ARBORIST_URL

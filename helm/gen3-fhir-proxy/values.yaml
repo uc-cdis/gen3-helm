@@ -60,6 +60,15 @@ image:
 externalSecrets:
   fhirCreds: ""
 
+# For fhirBackendType "aws" (untested): create it and give it an IAM role (IRSA annotation or EKS Pod Identity).
+# Off: the pod uses the namespace's default service account, or the existing one named in `name`.
+serviceAccount:
+  create: false
+  # Defaults to gen3-fhir-proxy-sa when create is true.
+  name: ""
+  annotations: {}
+  # eks.amazonaws.com/role-arn: "arn:aws:iam::<account-id>:role/<role-name>"
+
 volumes:
   - name: prometheus-multiproc
     emptyDir: {}
@@ -101,6 +110,9 @@ config:
 
   # Required: "fhir", "hapi", "gcp" or "aws".
   fhirBackendType: ""
+
+  # Required for "aws": the HealthLake data store's region, used to sign requests.
+  fhirBackendAwsRegion: ""
 
   # Internal Gen3 authorization service.
   arboristUrl: "http://arborist-service"

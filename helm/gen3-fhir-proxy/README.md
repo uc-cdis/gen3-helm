@@ -29,6 +29,7 @@ Published versions of this chart are listed in the
 | config.debug | bool | `false` |  |
 | config.enableOpenTelemetryTraces | bool | `false` |  |
 | config.enablePrometheusMetrics | bool | `true` |  |
+| config.fhirBackendAwsRegion | string | `""` |  |
 | config.fhirBackendType | string | `""` |  |
 | config.fhirServerUrl | string | `""` |  |
 | config.gen3FhirProxyBaseUrl | string | `""` |  |
@@ -68,6 +69,9 @@ Published versions of this chart are listed in the
 | service.port | int | `80` |  |
 | service.targetPort | int | `8000` |  |
 | service.type | string | `"ClusterIP"` |  |
+| serviceAccount.annotations | object | `{}` |  |
+| serviceAccount.create | bool | `false` |  |
+| serviceAccount.name | string | `""` |  |
 | strategy.rollingUpdate.maxSurge | int | `1` |  |
 | strategy.rollingUpdate.maxUnavailable | int | `0` |  |
 | strategy.type | string | `"RollingUpdate"` |  |

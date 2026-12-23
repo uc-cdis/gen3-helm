@@ -55,3 +55,14 @@ Selector labels
   {{- (include "common.selectorLabels" .)}}
 {{- end }}
 {{- end }}
+
+{{/*
+Service account name
+*/}}
+{{- define "gen3-fhir-proxy.serviceAccountName" -}}
+{{- if .Values.serviceAccount.create }}
+{{- default "gen3-fhir-proxy-sa" .Values.serviceAccount.name }}
+{{- else }}
+{{- .Values.serviceAccount.name }}
+{{- end }}
+{{- end }}
