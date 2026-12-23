@@ -128,4 +128,5 @@ config:
   prometheusMultiprocDir: /var/tmp/prometheus_metrics
 
   enableOpenTelemetryTraces: false
-  otelExporterOtlpEndpoint: "http://127.0.0.1:4318"
+  # The cluster-wide Alloy (also the proxy's own default).
+  otelExporterOtlpEndpoint: "http://alloy.monitoring:4318"
